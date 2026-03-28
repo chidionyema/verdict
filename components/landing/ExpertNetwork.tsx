@@ -26,14 +26,14 @@ interface ExpertCategory {
   borderColor: string;
 }
 
-// Expert categories with credential types (no fake counts)
+// Expert categories with honest credential types for consumer tier
 const EXPERT_CATEGORIES: ExpertCategory[] = [
   {
     id: 'finance',
     icon: DollarSign,
     emoji: '💰',
     title: 'Finance & Money',
-    credentialTypes: ['CFPs', 'Financial Advisors', 'Real Estate Pros', 'Investment Analysts'],
+    credentialTypes: ['Licensed CFPs', 'Financial Advisors', 'CPAs', 'Real Estate Professionals'],
     color: 'text-green-600',
     bgColor: 'bg-green-50',
     borderColor: 'border-green-200'
@@ -43,7 +43,7 @@ const EXPERT_CATEGORIES: ExpertCategory[] = [
     icon: Lightbulb,
     emoji: '💡',
     title: 'Business & Startup',
-    credentialTypes: ['Founders with exits', 'VCs', 'Strategy Consultants', 'Product Leaders'],
+    credentialTypes: ['Startup Operators', 'Business Advisors', 'Product Managers', 'Growth Specialists'],
     color: 'text-purple-600',
     bgColor: 'bg-purple-50',
     borderColor: 'border-purple-200'
@@ -53,7 +53,7 @@ const EXPERT_CATEGORIES: ExpertCategory[] = [
     icon: Briefcase,
     emoji: '💼',
     title: 'Career & Leadership',
-    credentialTypes: ['Executive Coaches', 'HR Directors', 'Tech Leaders', 'Recruiters'],
+    credentialTypes: ['Career Coaches', 'Executive Recruiters', 'HR Leaders', 'Leadership Trainers'],
     color: 'text-blue-600',
     bgColor: 'bg-blue-50',
     borderColor: 'border-blue-200'
@@ -73,7 +73,7 @@ const EXPERT_CATEGORIES: ExpertCategory[] = [
     icon: Camera,
     emoji: '🎯',
     title: 'Life Decisions',
-    credentialTypes: ['Life Coaches', 'Decision Strategists', 'Transition Specialists'],
+    credentialTypes: ['Life Coaches', 'Transition Specialists', 'Decision Coaches'],
     color: 'text-orange-600',
     bgColor: 'bg-orange-50',
     borderColor: 'border-orange-200'
@@ -83,7 +83,7 @@ const EXPERT_CATEGORIES: ExpertCategory[] = [
     icon: Shirt,
     emoji: '📸',
     title: 'Image & Presence',
-    credentialTypes: ['Stylists', 'Brand Consultants', 'Image Coaches', 'Photographers'],
+    credentialTypes: ['Personal Stylists', 'Brand Consultants', 'Image Coaches', 'Visual Strategists'],
     color: 'text-amber-600',
     bgColor: 'bg-amber-50',
     borderColor: 'border-amber-200'

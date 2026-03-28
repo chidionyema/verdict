@@ -17,19 +17,19 @@ export default function Footer() {
               AskVerdict
             </Link>
             <p className="text-gray-400 mb-4 max-w-md">
-              Get honest feedback from real people in minutes. Life's tough decisions made clearer 
-              with anonymous, constructive opinions from our community of judges.
+              Expert verdicts for decisions that matter. Get structured perspectives from verified
+              professionals on career, relationships, finance, and life's high-stakes moments.
             </p>
             <div className="flex space-x-4">
-              <a 
-                href="mailto:support@askverdict.app" 
+              <a
+                href="mailto:hello@askverdict.com"
                 className="text-gray-400 hover:text-white transition-colors"
-                aria-label="Contact Support"
+                aria-label="Contact Us"
               >
                 <Mail className="h-5 w-5" />
               </a>
-              <Link 
-                href="/help" 
+              <Link
+                href="/help"
                 className="text-gray-400 hover:text-white transition-colors"
                 aria-label="Help & Support"
               >
@@ -44,12 +44,12 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link href="/submit" className="text-gray-400 hover:text-white transition-colors">
-                  Get Feedback
+                  Get a Verdict
                 </Link>
               </li>
               <li>
                 <Link href="/become-a-judge" className="text-gray-400 hover:text-white transition-colors">
-                  Become a Judge
+                  Become an Expert
                 </Link>
               </li>
               <li>
@@ -58,9 +58,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/help" className="text-gray-400 hover:text-white transition-colors">
-                  Help & Support
-                </Link>
+                <a
+                  href="mailto:investors@askverdict.com?subject=Investor%20Inquiry"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  For Investors
+                </a>
               </li>
             </ul>
           </div>

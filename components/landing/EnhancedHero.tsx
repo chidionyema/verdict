@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TrustBadgesNearCTA } from './TrustIndicators';
+import { useStartingPrice } from '@/lib/pricing';
 
 interface EnhancedHeroProps {
   variant?: 'A' | 'B';
@@ -23,6 +24,7 @@ interface EnhancedHeroProps {
 
 export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
   const router = useRouter();
+  const startingPrice = useStartingPrice();
 
   const handlePrimaryCTA = () => {
     onCTAClick?.('primary');
@@ -34,24 +36,24 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
     document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Variant A: Expert authority (credentials-focused)
-  // Variant B: Decision confidence (outcome-focused)
+  // Variant A: Trust-first (recommended)
+  // Variant B: Outcome-focused
   const copy = {
     A: {
-      badge: "Verified Expert Panel",
-      headline: "Expert verdicts.",
-      subheadline: "For decisions that matter.",
-      description: "Get diverse perspectives from verified professionals. Multiple experts, detailed reasoning, video or text verdicts.",
-      cta: "Get Expert Verdicts",
+      badge: "Verified Expert Network",
+      headline: "Real experts.",
+      subheadline: "Real stakes. Real verdicts.",
+      description: "When you need more than a Google search or Reddit thread — get structured perspective from verified professionals who've navigated decisions like yours.",
+      cta: "Get Your Verdict",
       secondaryCta: "See How It Works",
     },
     B: {
-      badge: "High-Stakes Decision Platform",
-      headline: "Decide with confidence.",
-      subheadline: "Backed by experts.",
-      description: "Career moves. Relationship decisions. Life choices. Get 3-5 expert verdicts with detailed reasoning.",
-      cta: "Submit Your Decision",
-      secondaryCta: "View Expert Panel",
+      badge: "Expert Decision Platform",
+      headline: "Decide with clarity.",
+      subheadline: "Backed by professionals.",
+      description: "Career moves. Relationship crossroads. Financial inflection points. Get 3-5 expert verdicts with detailed reasoning.",
+      cta: "Get Your Verdict",
+      secondaryCta: "See How It Works",
     }
   };
 
@@ -222,7 +224,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
               transition={{ duration: 0.5, delay: 0.8 }}
               className="absolute -top-4 -right-4 bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg"
             >
-              From $39
+              From {startingPrice}
             </motion.div>
 
             <motion.div

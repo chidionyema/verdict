@@ -25,13 +25,13 @@ import { TrustIndicators } from './TrustIndicators';
 import { ExpertNetwork } from './ExpertNetwork';
 import { LiveActivityFeed } from './LiveActivityFeed';
 import { StickyCTA } from './StickyCTA';
-import { useLocalizedPricing } from '@/hooks/use-pricing';
+import { usePricing } from '@/lib/pricing';
 import { useAnalytics } from '@/components/analytics-provider'; // Import useAnalytics hook
 
 export function StreamlinedLanding() {
   const router = useRouter();
-  const pricing = useLocalizedPricing();
-  const { trackEvent } = useAnalytics(); // Use the analytics hook
+  const pricing = usePricing();
+  const { trackEvent } = useAnalytics();
 
   // Track CTA clicks
   const handleCTAClick = (ctaName: string) => {
@@ -92,7 +92,10 @@ export function StreamlinedLanding() {
       {/* SECTION 8: Pricing */}
       <PricingSection pricing={pricing} trackEvent={trackEvent} />
 
-      {/* SECTION 9: Final CTA */}
+      {/* SECTION 9: Vision (for investors) */}
+      <VisionSection />
+
+      {/* SECTION 10: Final CTA */}
       <FinalCTASection pricing={pricing} trackEvent={trackEvent} />
 
       {/* Floating Activity Feed (desktop only) */}
@@ -102,7 +105,7 @@ export function StreamlinedLanding() {
       <StickyCTA
         ctaText="Get Expert Verdicts"
         ctaLink="/submit"
-        secondaryText="From $39"
+        secondaryText={`From ${pricing.startingPrice}`}
         showTrust={true}
         onCTAClick={() => handleCTAClick('sticky_cta')}
       />
@@ -325,52 +328,68 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
 // ============================================
 // SECTION 3: Pricing
 // ============================================
-function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof useLocalizedPricing>; trackEvent?: (eventName: string, properties?: Record<string, unknown>) => void }) {
+function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof usePricing>; trackEvent?: (eventName: string, properties?: Record<string, unknown>) => void }) {
   const router = useRouter();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const paths = [
-    {
-      id: 'standard',
-      name: 'Standard',
-      badge: '3 Experts',
-      price: '$39',
+  // Visual config for each tier (icons, colors)
+  const tierStyles: Record<string, { icon: typeof Users; color: 'blue' | 'purple' | 'gold' }> = {
+    starter: { icon: Users, color: 'blue' },
+    standard: { icon: Users, color: 'purple' },
+    premium: { icon: Zap, color: 'gold' },
+  };
+
+  // Only show consumer tiers on landing page
+  const consumerTiers = pricing.tiers.filter(t => t.track === 'consumer');
+
+  // Build display data from pricing config
+  const consumerPaths = consumerTiers.map(tier => {
+    const style = tierStyles[tier.id] || tierStyles.starter;
+    const hasSynthesis = tier.includedAddons?.includes('human_synthesis');
+
+    return {
+      id: tier.id,
+      name: tier.name,
+      badge: tier.badge,
+      price: tier.formattedPrice,
       priceDetail: 'per submission',
-      icon: Users,
-      color: 'blue',
-      features: [
-        '3 verified expert verdicts',
-        'Detailed reasoning from each expert',
-        'See where experts agree & disagree',
-        'Private by default',
-      ],
-      cta: 'Get 3 Expert Verdicts',
-      action: () => router.push('/submit?tier=standard'),
+      icon: style.icon,
+      color: style.color,
+      features: tier.features,
+      cta: hasSynthesis ? 'Get Full Service' : `Get ${tier.expertCount} Expert Verdicts`,
+      action: () => router.push(`/submit?tier=${tier.id}`),
+      highlight: tier.highlighted,
+    };
+  });
+
+  const colorClasses = {
+    blue: {
+      bg: 'bg-gray-50 border-gray-200',
+      iconBg: 'bg-indigo-100',
+      iconText: 'text-indigo-600',
+      check: 'text-indigo-500',
+      button: 'bg-indigo-600 hover:bg-indigo-700 focus-visible:ring-indigo-500',
     },
-    {
-      id: 'premium',
-      name: 'Premium',
-      badge: '5 Experts + Video',
-      price: '$99',
-      priceDetail: 'per submission',
-      icon: Zap,
-      color: 'purple',
-      features: [
-        '5 expert verdicts (text or video)',
-        'Choose your expert categories',
-        'Priority matching with top experts',
-        'Supreme Judge AI synthesis',
-      ],
-      cta: 'Get Premium Verdicts',
-      action: () => router.push('/submit?tier=premium'),
-      highlight: true,
+    purple: {
+      bg: 'bg-gradient-to-br from-purple-50 to-indigo-50 border-purple-200 shadow-xl',
+      iconBg: 'bg-purple-100',
+      iconText: 'text-purple-600',
+      check: 'text-purple-500',
+      button: 'bg-purple-600 hover:bg-purple-700 focus-visible:ring-purple-500',
     },
-  ];
+    gold: {
+      bg: 'bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 shadow-xl',
+      iconBg: 'bg-amber-100',
+      iconText: 'text-amber-600',
+      check: 'text-amber-500',
+      button: 'bg-amber-600 hover:bg-amber-700 focus-visible:ring-amber-500',
+    },
+  };
 
   return (
     <section ref={ref} className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -381,87 +400,70 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
             Choose your verdict package
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            More experts = more perspectives. Premium includes Supreme Judge AI synthesis.
+            More experts, more perspectives. Premium includes Supreme Judge synthesis.
           </p>
         </motion.div>
 
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {paths.map((path, index) => {
+        {/* Consumer Pricing Cards */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {consumerPaths.map((path, index) => {
             const Icon = path.icon;
+            const colors = colorClasses[path.color];
             return (
               <motion.div
                 key={path.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 20 }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative rounded-3xl p-8 ${
-                  path.highlight
-                    ? 'bg-gradient-to-br from-purple-50 to-indigo-50 border-2 border-purple-200 shadow-xl'
-                    : 'bg-gray-50 border-2 border-gray-200'
-                }`}
+                className={`relative rounded-3xl p-6 border-2 ${colors.bg}`}
               >
-                {path.highlight && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-purple-600 text-white text-sm font-bold rounded-full">
-                    Best Value
+                {path.badge && (
+                  <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-white text-xs font-bold rounded-full ${
+                    path.color === 'gold' ? 'bg-amber-600' : path.color === 'purple' ? 'bg-purple-600' : 'bg-indigo-600'
+                  }`}>
+                    {path.badge}
                   </div>
                 )}
 
-                <div className="flex items-center gap-4 mb-6">
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
-                    path.color === 'blue' ? 'bg-indigo-100' : 'bg-purple-100'
-                  }`}>
-                    <Icon className={`h-7 w-7 ${
-                      path.color === 'blue' ? 'text-indigo-600' : 'text-purple-600'
-                    }`} />
+                <div className="flex items-center gap-3 mb-4 mt-2">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${colors.iconBg}`}>
+                    <Icon className={`h-6 w-6 ${colors.iconText}`} />
                   </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900">{path.name}</h3>
-                    <span className={`text-sm font-medium ${
-                      path.color === 'blue' ? 'text-indigo-600' : 'text-purple-600'
-                    }`}>
-                      {path.badge}
-                    </span>
-                  </div>
+                  <h3 className="text-xl font-bold text-gray-900">{path.name}</h3>
                 </div>
 
-                <div className="mb-6">
-                  <span className="text-5xl font-black text-gray-900">{path.price}</span>
-                  <span className="text-gray-500 ml-2">{path.priceDetail}</span>
+                <div className="mb-4">
+                  <span className="text-4xl font-black text-gray-900">{path.price}</span>
+                  <span className="text-gray-500 text-sm ml-2">{path.priceDetail}</span>
                 </div>
 
-                <ul className="space-y-4 mb-8">
+                <ul className="space-y-3 mb-6">
                   {path.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <CheckCircle className={`h-5 w-5 mt-0.5 ${
-                        path.color === 'blue' ? 'text-indigo-500' : 'text-purple-500'
-                      }`} />
-                      <span className="text-gray-700">{feature}</span>
+                    <li key={i} className="flex items-start gap-2">
+                      <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${colors.check}`} />
+                      <span className="text-gray-700 text-sm">{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 <button
                   onClick={path.action}
-                  className={`w-full py-4 min-h-[56px] rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 active:scale-[0.98] ${
-                    path.highlight
-                      ? 'bg-purple-600 hover:bg-purple-700 text-white focus-visible:ring-purple-500'
-                      : 'bg-indigo-600 hover:bg-indigo-700 text-white focus-visible:ring-indigo-500'
-                  }`}
+                  className={`w-full py-3 min-h-[48px] rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 active:scale-[0.98] text-white ${colors.button}`}
                 >
                   {path.cta}
-                  <ArrowRight className="h-5 w-5" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </motion.div>
             );
           })}
         </div>
 
+
         {/* Guarantee */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: isInView ? 1 : 0 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.5 }}
           className="mt-12 text-center"
         >
           <div className="inline-flex items-center gap-3 px-6 py-3 bg-green-50 border border-green-200 rounded-full">
@@ -477,9 +479,82 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
 }
 
 // ============================================
+// SECTION: Vision (for investors reading the page)
+// ============================================
+function VisionSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section ref={ref} className="py-20 bg-slate-50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 20 }}
+          className="text-center"
+        >
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            Building the infrastructure for expert-informed decisions
+          </h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            Today, we serve individuals navigating career moves, relationship crossroads, and financial inflection points.
+            Our thesis is bigger: structured, conflict-free expert perspective should be available at every level of decision-making.
+          </p>
+          <p className="text-gray-500 mb-8">
+            We're starting where trust is built — one verdict at a time.
+          </p>
+
+          {/* Decision spectrum */}
+          <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 shadow-sm">
+            <div className="grid md:grid-cols-3 gap-6 text-left">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                  <span className="text-sm font-semibold text-gray-900">Personal Decisions</span>
+                </div>
+                <p className="text-sm text-gray-600">Relationships, life choices, personal finance</p>
+                <p className="text-xs text-green-600 font-medium">Available now</p>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                  <span className="text-sm font-semibold text-gray-900">Professional Decisions</span>
+                </div>
+                <p className="text-sm text-gray-600">Career pivots, business strategy, growth</p>
+                <p className="text-xs text-blue-600 font-medium">Available now</p>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-amber-400"></div>
+                  <span className="text-sm font-semibold text-gray-900">Institutional Decisions</span>
+                </div>
+                <p className="text-sm text-gray-600">Board-level, M&A, investment committees</p>
+                <p className="text-xs text-gray-500">Tenured professors, former C-suite, senior partners</p>
+                <p className="text-xs text-amber-600 font-medium">On our roadmap</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact for institutional */}
+          <p className="mt-8 text-sm text-gray-500">
+            Building something that requires institutional-grade expert verdicts?{' '}
+            <a
+              href="mailto:hello@askverdict.com?subject=Institutional%20Inquiry"
+              className="text-indigo-600 font-medium hover:underline"
+            >
+              Let's talk
+            </a>
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================
 // SECTION 4: Final CTA
 // ============================================
-function FinalCTASection({ pricing, trackEvent }: { pricing: ReturnType<typeof useLocalizedPricing>; trackEvent?: (eventName: string, properties?: Record<string, unknown>) => void }) {
+function FinalCTASection({ pricing, trackEvent }: { pricing: ReturnType<typeof usePricing>; trackEvent?: (eventName: string, properties?: Record<string, unknown>) => void }) {
   const router = useRouter();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
