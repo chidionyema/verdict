@@ -165,7 +165,7 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
     {
       icon: MessageSquare,
       title: "Get your verdict",
-      description: "Detailed reasoning + AI-powered consensus",
+      description: "Detailed reasoning from each expert",
       visual: (
         <div className="space-y-3">
           <div className="flex items-center justify-between mb-4">
@@ -183,9 +183,9 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
               <p className="text-sm text-gray-700">"{r.text}"</p>
             </div>
           ))}
-          <div className="bg-indigo-50 rounded-lg p-3 border border-indigo-200">
-            <div className="text-xs font-medium text-indigo-600 mb-1">AI Consensus Summary</div>
-            <p className="text-sm text-indigo-900">All experts recommend accepting. Key factors: equity value, learning opportunity, career trajectory.</p>
+          <div className="bg-green-50 rounded-lg p-3 border border-green-200">
+            <div className="text-xs font-medium text-green-600 mb-1">Verdict Summary</div>
+            <p className="text-sm text-green-900">3/3 experts recommend accepting. Key factors: equity value, learning opportunity, career trajectory.</p>
           </div>
         </div>
       ),
@@ -342,7 +342,7 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
       features: [
         '3 verified expert verdicts',
         'Detailed reasoning from each expert',
-        'AI-powered consensus summary',
+        'See where experts agree & disagree',
         'Private by default',
       ],
       cta: 'Get 3 Expert Verdicts',
@@ -360,7 +360,7 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
         '5 expert verdicts (text or video)',
         'Choose your expert categories',
         'Priority matching with top experts',
-        'Detailed consensus report',
+        'Supreme Judge AI synthesis',
       ],
       cta: 'Get Premium Verdicts',
       action: () => router.push('/submit?tier=premium'),
@@ -381,7 +381,7 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
             Choose your verdict package
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            More experts = more perspectives. All packages include AI consensus analysis.
+            More experts = more perspectives. Premium includes Supreme Judge AI synthesis.
           </p>
         </motion.div>
 

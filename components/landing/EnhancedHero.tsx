@@ -41,7 +41,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
       badge: "Verified Expert Panel",
       headline: "Expert verdicts.",
       subheadline: "For decisions that matter.",
-      description: "Get diverse perspectives from verified professionals. Multiple experts, AI-powered consensus, video or text verdicts.",
+      description: "Get diverse perspectives from verified professionals. Multiple experts, detailed reasoning, video or text verdicts.",
       cta: "Get Expert Verdicts",
       secondaryCta: "See How It Works",
     },
@@ -49,7 +49,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
       badge: "High-Stakes Decision Platform",
       headline: "Decide with confidence.",
       subheadline: "Backed by experts.",
-      description: "Career moves. Relationship decisions. Life choices. Get 3-5 expert verdicts with detailed reasoning and consensus analysis.",
+      description: "Career moves. Relationship decisions. Life choices. Get 3-5 expert verdicts with detailed reasoning.",
       cta: "Submit Your Decision",
       secondaryCta: "View Expert Panel",
     }

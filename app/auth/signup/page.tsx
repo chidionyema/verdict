@@ -79,7 +79,7 @@ function SignupContent() {
         { icon: Users, text: 'Verified expert panel' },
         { icon: MessageSquare, text: 'Detailed reasoning from each expert' },
         { icon: Clock, text: 'Verdicts within 24 hours' },
-        { icon: Shield, text: 'AI-powered consensus analysis' },
+        { icon: Shield, text: 'See where experts agree' },
       ],
       successTitle: 'Welcome to Verdict!',
       successSubtitle: 'You\'re ready to submit your first decision for expert review.',
