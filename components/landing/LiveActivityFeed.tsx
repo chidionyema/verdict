@@ -81,9 +81,7 @@ export function LiveActivityFeed({ variant = 'inline', className }: LiveActivity
               <p className="text-sm text-gray-700 leading-tight">
                 {currentActivity.message}
               </p>
-              <p className="text-xs text-gray-400 mt-1">Just now</p>
             </div>
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0 mt-1" />
           </motion.div>
         </AnimatePresence>
       </motion.div>
@@ -98,14 +96,6 @@ export function LiveActivityFeed({ variant = 'inline', className }: LiveActivity
         className
       )}>
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-            </span>
-            <span className="text-sm font-medium">Live</span>
-          </div>
-
           <div className="relative h-6 overflow-hidden flex-1 max-w-md">
             <AnimatePresence mode="wait">
               <motion.div
@@ -148,8 +138,7 @@ export function LiveActivityFeed({ variant = 'inline', className }: LiveActivity
       className
     )}>
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-        <span className="text-sm font-medium text-gray-700">Recent activity</span>
+        <span className="text-sm font-medium text-gray-700">Example verdicts</span>
       </div>
 
       <div className="space-y-3">
@@ -168,9 +157,6 @@ export function LiveActivityFeed({ variant = 'inline', className }: LiveActivity
             <div className="flex-1 min-w-0">
               <p className="text-sm text-gray-700 truncate">{activity.message}</p>
             </div>
-            <span className="text-xs text-gray-400 flex-shrink-0">
-              {index === 0 ? 'Just now' : `${(index + 1) * 2}m ago`}
-            </span>
           </motion.div>
         ))}
       </div>

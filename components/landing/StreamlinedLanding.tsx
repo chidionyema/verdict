@@ -113,7 +113,7 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
   const steps = [
     {
       icon: Upload,
-      title: "Describe your decision",
+      title: "Describe your dilemma",
       description: "Career, relationship, life choice — add context",
       visual: (
         <div className="bg-gray-100 rounded-xl p-6 text-center">

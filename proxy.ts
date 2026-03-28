@@ -27,6 +27,8 @@ const JUDGE_QUALIFICATION_ROUTES = ['/judge/qualify', '/judge/verify'];
 // Auth pages
 const AUTH_ROUTES = ['/auth/login', '/auth/signup'];
 
+const isDev = process.env.NODE_ENV === 'development';
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -68,14 +70,17 @@ export async function proxy(request: NextRequest) {
 
   // Add comprehensive security headers
   response.headers.set('X-DNS-Prefetch-Control', 'on');
-  response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+  // Only send HSTS in production - breaks localhost in Safari
+  if (!isDev) {
+    response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+  }
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('X-Response-Time', Date.now().toString());
-  
-  // Content Security Policy
-  const csp = [
+
+  // Content Security Policy - exclude upgrade-insecure-requests in dev
+  const cspDirectives = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://va.vercel-scripts.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -88,8 +93,11 @@ export async function proxy(request: NextRequest) {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "upgrade-insecure-requests"
-  ].join('; ');
+  ];
+  if (!isDev) {
+    cspDirectives.push("upgrade-insecure-requests");
+  }
+  const csp = cspDirectives.join('; ');
   
   response.headers.set('Content-Security-Policy', csp);
   
@@ -140,7 +148,9 @@ export async function proxy(request: NextRequest) {
 
           // Reapply headers after creating new response
           response.headers.set('X-DNS-Prefetch-Control', 'on');
-          response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+          if (!isDev) {
+            response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+          }
           response.headers.set('X-Frame-Options', 'DENY');
           response.headers.set('X-Content-Type-Options', 'nosniff');
           response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
