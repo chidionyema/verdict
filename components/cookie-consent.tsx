@@ -24,32 +24,42 @@ export function CookieConsentBanner() {
   });
 
   useEffect(() => {
-    // Check if user has already consented
-    const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
-    if (!consent) {
-      // Small delay to avoid layout shift on page load
-      const timer = setTimeout(() => setShowBanner(true), 1000);
-      return () => clearTimeout(timer);
-    } else {
-      // Load saved preferences
-      const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY);
-      if (savedPrefs) {
-        try {
-          const parsed = JSON.parse(savedPrefs);
-          setPreferences({ ...preferences, ...parsed, essential: true });
-          // Emit event for analytics components to check
-          window.dispatchEvent(new CustomEvent('cookieConsentUpdated', { detail: parsed }));
-        } catch {
-          // Invalid JSON, reset
+    try {
+      // Check if user has already consented
+      const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+      if (!consent) {
+        // Small delay to avoid layout shift on page load
+        const timer = setTimeout(() => setShowBanner(true), 1000);
+        return () => clearTimeout(timer);
+      } else {
+        // Load saved preferences
+        const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY);
+        if (savedPrefs) {
+          try {
+            const parsed = JSON.parse(savedPrefs);
+            setPreferences({ ...preferences, ...parsed, essential: true });
+            // Emit event for analytics components to check
+            window.dispatchEvent(new CustomEvent('cookieConsentUpdated', { detail: parsed }));
+          } catch {
+            // Invalid JSON, reset
+          }
         }
       }
+    } catch {
+      // Safari private mode or localStorage unavailable - show banner
+      const timer = setTimeout(() => setShowBanner(true), 1000);
+      return () => clearTimeout(timer);
     }
   }, []);
 
   const saveConsent = (prefs: CookiePreferences) => {
     const finalPrefs = { ...prefs, essential: true };
-    localStorage.setItem(COOKIE_CONSENT_KEY, new Date().toISOString());
-    localStorage.setItem(COOKIE_PREFERENCES_KEY, JSON.stringify(finalPrefs));
+    try {
+      localStorage.setItem(COOKIE_CONSENT_KEY, new Date().toISOString());
+      localStorage.setItem(COOKIE_PREFERENCES_KEY, JSON.stringify(finalPrefs));
+    } catch {
+      // Safari private mode or localStorage unavailable
+    }
     setPreferences(finalPrefs);
     setShowBanner(false);
     setShowSettings(false);

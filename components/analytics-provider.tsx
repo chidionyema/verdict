@@ -36,14 +36,15 @@ export function AnalyticsProvider() {
   useEffect(() => {
     // Check initial consent
     const checkConsent = () => {
-      const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY);
-      if (savedPrefs) {
-        try {
+      try {
+        const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY);
+        if (savedPrefs) {
           const prefs: CookiePreferences = JSON.parse(savedPrefs);
           setAnalyticsConsent(prefs.analytics === true);
-        } catch {
-          setAnalyticsConsent(false);
         }
+      } catch {
+        // Safari private mode or localStorage unavailable
+        setAnalyticsConsent(false);
       }
     };
 
@@ -135,14 +136,15 @@ export function useAnalytics() {
 
   useEffect(() => {
     const checkConsent = () => {
-      const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY);
-      if (savedPrefs) {
-        try {
+      try {
+        const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY);
+        if (savedPrefs) {
           const prefs: CookiePreferences = JSON.parse(savedPrefs);
           setHasConsent(prefs.analytics === true);
-        } catch {
-          setHasConsent(false);
         }
+      } catch {
+        // Safari private mode or localStorage unavailable
+        setHasConsent(false);
       }
     };
 
