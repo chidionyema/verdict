@@ -61,7 +61,7 @@ const EXPERT_DOMAINS = [
   { domain: 'Career & Leadership', icon: '💼' },
   { domain: 'Relationships & Life', icon: '💕' },
   { domain: 'Business & Strategy', icon: '💡' },
-  { domain: 'Finance & Investing', icon: '🎯' }
+  { domain: 'Professional Image', icon: '👔' }
 ];
 
 interface SocialProofStatsProps {

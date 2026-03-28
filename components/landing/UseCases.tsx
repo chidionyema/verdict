@@ -91,6 +91,22 @@ const USE_CASES: UseCase[] = [
     color: 'text-emerald-600',
     bgColor: 'bg-emerald-50',
     borderColor: 'border-emerald-200'
+  },
+  {
+    id: 'style',
+    icon: Shirt,
+    emoji: '👔',
+    title: 'Professional Image',
+    subtitle: 'First impressions matter',
+    description: 'Get expert feedback on interview outfits, headshots, and professional presence',
+    examples: [
+      'Is this outfit right for my interview?',
+      'Which headshot looks most professional?',
+      'Does my LinkedIn photo convey authority?'
+    ],
+    color: 'text-amber-600',
+    bgColor: 'bg-amber-50',
+    borderColor: 'border-amber-200'
   }
 ];
 
@@ -207,10 +223,11 @@ export function UseCases({
               className={cn(
                 "w-full py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-all hover:shadow-lg",
                 "bg-gradient-to-r",
-                activeUseCase.id === 'dating' && "from-pink-500 to-rose-500",
                 activeUseCase.id === 'career' && "from-blue-500 to-indigo-500",
-                activeUseCase.id === 'style' && "from-emerald-500 to-teal-500",
-                activeUseCase.id === 'business' && "from-purple-500 to-violet-500"
+                activeUseCase.id === 'relationship' && "from-pink-500 to-rose-500",
+                activeUseCase.id === 'business' && "from-purple-500 to-violet-500",
+                activeUseCase.id === 'life' && "from-emerald-500 to-teal-500",
+                activeUseCase.id === 'style' && "from-amber-500 to-orange-500"
               )}
             >
               Get {activeUseCase.title} Feedback
