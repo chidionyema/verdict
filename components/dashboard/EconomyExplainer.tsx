@@ -13,6 +13,7 @@ import {
   Gavel,
   Sparkles,
 } from 'lucide-react';
+import { useCurrency, getRequestTierPayoutRange } from '@/lib/pricing';
 
 interface EconomyExplainerProps {
   credits?: number;
@@ -32,6 +33,7 @@ export function EconomyExplainer({
   hideTrigger = false,
 }: EconomyExplainerProps) {
   const [internalOpen, setInternalOpen] = useState(false);
+  const { currency } = useCurrency();
 
   // Support both controlled and uncontrolled modes
   const isExpanded = isOpen !== undefined ? isOpen : internalOpen;
@@ -136,7 +138,7 @@ export function EconomyExplainer({
                       <div className="space-y-3">
                         <div className="flex items-center gap-2 text-sm">
                           <DollarSign className="h-4 w-4 text-green-600" />
-                          <span className="text-gray-700">Earn <strong>$0.60-$2.00</strong> per verdict</span>
+                          <span className="text-gray-700">Earn <strong>{getRequestTierPayoutRange(currency)}</strong> per verdict</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm">
                           <ArrowRight className="h-4 w-4 text-green-600" />
@@ -177,22 +179,22 @@ export function EconomyExplainer({
 
                 {/* Pricing table */}
                 <div className="mb-6">
-                  <h3 className="font-semibold text-gray-900 mb-3">Credit Pricing</h3>
+                  <h3 className="font-semibold text-gray-900 mb-3">Request Tiers</h3>
                   <div className="grid grid-cols-3 gap-3">
                     <div className="bg-gray-50 rounded-lg p-3 text-center">
-                      <p className="text-lg font-bold text-gray-900">1 credit</p>
+                      <p className="text-lg font-bold text-gray-900">Starter</p>
                       <p className="text-sm text-gray-600">3 verdicts</p>
-                      <p className="text-xs text-gray-500">Community tier</p>
+                      <p className="text-xs text-gray-500">1 credit</p>
                     </div>
                     <div className="bg-indigo-50 rounded-lg p-3 text-center border-2 border-indigo-200">
-                      <p className="text-lg font-bold text-indigo-600">2 credits</p>
+                      <p className="text-lg font-bold text-indigo-600">Standard</p>
                       <p className="text-sm text-gray-600">5 verdicts</p>
-                      <p className="text-xs text-indigo-600 font-medium">Recommended</p>
+                      <p className="text-xs text-indigo-600 font-medium">Most Popular</p>
                     </div>
                     <div className="bg-gray-50 rounded-lg p-3 text-center">
-                      <p className="text-lg font-bold text-gray-900">4 credits</p>
-                      <p className="text-sm text-gray-600">10 verdicts</p>
-                      <p className="text-xs text-gray-500">Pro tier</p>
+                      <p className="text-lg font-bold text-gray-900">Premium</p>
+                      <p className="text-sm text-gray-600">5 verdicts + synthesis</p>
+                      <p className="text-xs text-gray-500">Best value</p>
                     </div>
                   </div>
                 </div>

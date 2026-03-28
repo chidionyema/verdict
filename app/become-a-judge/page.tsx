@@ -26,6 +26,7 @@ import {
   Gift
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useCurrency, getExpertPayoutRange } from '@/lib/pricing';
 
 // Force dynamic rendering
 export const dynamic = 'force-dynamic';
@@ -43,6 +44,7 @@ export default function BecomeJudgePage() {
   const [isJudge, setIsJudge] = useState(false);
   const [loading, setLoading] = useState(true);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const { currency } = useCurrency();
 
   useEffect(() => {
     checkUserStatus();
@@ -73,7 +75,7 @@ export default function BecomeJudgePage() {
   const stats: JudgeStat[] = [
     {
       label: 'Per Verdict',
-      value: '$0.60-$2',
+      value: getExpertPayoutRange(currency),
       icon: <DollarSign className="h-5 w-5" />,
       color: 'from-green-500 to-emerald-600'
     },
@@ -101,7 +103,7 @@ export default function BecomeJudgePage() {
     {
       icon: <DollarSign className="h-6 w-6" />,
       title: 'Earn Real Money',
-      description: '$0.60 - $2.00 per verdict based on complexity. Weekly payouts via Stripe.',
+      description: `${getExpertPayoutRange(currency)} per verdict based on complexity. Weekly payouts via Stripe.`,
       highlight: true
     },
     {
@@ -198,7 +200,7 @@ export default function BecomeJudgePage() {
             </h1>
 
             <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-              Help people make better decisions. Earn $0.60-$2.00 per verdict.
+              Help people make better decisions. Earn {getExpertPayoutRange(currency)} per verdict.
               Work on your schedule, get paid weekly via Stripe.
             </p>
 

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { UnifiedVerificationFlow } from './UnifiedVerificationFlow';
 import { getMultiplierArray, getTierMultiplier } from '@/lib/judge/multipliers';
+import { useCurrency, getFormattedExpertPayout, formatPrice, EXPERT_TIER_PAYOUTS } from '@/lib/pricing';
 
 interface ContextualVerificationPromptProps {
   userId: string;
@@ -40,6 +41,7 @@ export function ContextualVerificationPrompt({
   const [dismissed, setDismissed] = useState(false);
   const [showFlow, setShowFlow] = useState(false);
   const [hasSeenPrompt, setHasSeenPrompt] = useState(false);
+  const { currency } = useCurrency();
 
   // Check if user has dismissed this prompt before
   useEffect(() => {
@@ -71,16 +73,16 @@ export function ContextualVerificationPrompt({
     return null;
   }
 
-  // Calculate earnings impact using single source of truth
-  const baseRate = 0.60;
+  // Calculate earnings impact using pricing config
+  const baseRateCents = EXPERT_TIER_PAYOUTS.community[currency].perVerdict;
   const multipliers = getMultiplierArray();
   const currentMultiplier = multipliers[currentTier] || 1;
   const nextMultiplier = multipliers[Math.min(currentTier + 1, multipliers.length - 1)] || currentMultiplier;
-  const weeklyIncrease = weeklyVerdicts * baseRate * (nextMultiplier - currentMultiplier);
+  const weeklyIncreaseCents = weeklyVerdicts * baseRateCents * (nextMultiplier - currentMultiplier);
 
-  // Calculate concrete amounts
-  const currentPerVerdict = (baseRate * currentMultiplier).toFixed(2);
-  const nextPerVerdict = (baseRate * nextMultiplier).toFixed(2);
+  // Calculate concrete amounts using pricing config
+  const currentPerVerdict = formatPrice(Math.round(baseRateCents * currentMultiplier), currency);
+  const nextPerVerdict = formatPrice(Math.round(baseRateCents * nextMultiplier), currency);
 
   // Context-specific content
   const getContent = () => {
@@ -91,7 +93,7 @@ export function ContextualVerificationPrompt({
           iconBg: 'bg-purple-100',
           iconColor: 'text-purple-600',
           title: 'Great first verdict!',
-          subtitle: `Get verified to earn $${nextPerVerdict} instead of $${currentPerVerdict} per verdict`,
+          subtitle: `Get verified to earn ${nextPerVerdict} instead of ${currentPerVerdict} per verdict`,
           cta: 'Unlock Bonus (2 min)',
           gradient: 'from-purple-500 to-indigo-600',
         };
@@ -102,7 +104,7 @@ export function ContextualVerificationPrompt({
           iconBg: 'bg-amber-100',
           iconColor: 'text-amber-600',
           title: 'Nice work!',
-          subtitle: `Verified judges earn $${nextPerVerdict}/verdict instead of $${currentPerVerdict}`,
+          subtitle: `Verified judges earn ${nextPerVerdict}/verdict instead of ${currentPerVerdict}`,
           cta: 'Get Verified',
           gradient: 'from-amber-500 to-orange-600',
         };
@@ -112,8 +114,8 @@ export function ContextualVerificationPrompt({
           icon: TrendingUp,
           iconBg: 'bg-green-100',
           iconColor: 'text-green-600',
-          title: `Earn $${nextPerVerdict} per verdict`,
-          subtitle: `You're currently at $${currentPerVerdict}. Verification takes 2 minutes.`,
+          title: `Earn ${nextPerVerdict} per verdict`,
+          subtitle: `You're currently at ${currentPerVerdict}. Verification takes 2 minutes.`,
           cta: 'Unlock Now',
           gradient: 'from-green-500 to-emerald-600',
         };
@@ -123,8 +125,8 @@ export function ContextualVerificationPrompt({
           icon: Sparkles,
           iconBg: 'bg-indigo-100',
           iconColor: 'text-indigo-600',
-          title: `Earn $${nextPerVerdict}/verdict`,
-          subtitle: `You're at $${currentPerVerdict}. Quick 2-minute verification unlocks higher rate.`,
+          title: `Earn ${nextPerVerdict}/verdict`,
+          subtitle: `You're at ${currentPerVerdict}. Quick 2-minute verification unlocks higher rate.`,
           cta: 'Get Verified',
           gradient: 'from-indigo-500 to-purple-600',
         };
@@ -224,6 +226,7 @@ export function PostVerdictVerificationNudge({
   onDismiss: () => void;
 }) {
   const [showFlow, setShowFlow] = useState(false);
+  const { currency } = useCurrency();
 
   // Auto-dismiss after 5 seconds
   useEffect(() => {
@@ -235,7 +238,10 @@ export function PostVerdictVerificationNudge({
 
   if (!show || currentTier >= 4) return null;
 
-  const missedBonus = 0.60 * 0.15; // Amount they missed on this verdict
+  // Calculate missed bonus using pricing config (15% of base rate)
+  const baseRateCents = EXPERT_TIER_PAYOUTS.community[currency].perVerdict;
+  const missedBonusCents = Math.round(baseRateCents * 0.15);
+  const missedBonusFormatted = formatPrice(missedBonusCents, currency);
 
   return (
     <>
@@ -253,7 +259,7 @@ export function PostVerdictVerificationNudge({
               </div>
               <div className="flex-1">
                 <p className="font-medium text-gray-900 text-sm">
-                  You just missed £{missedBonus.toFixed(2)} bonus
+                  You just missed {missedBonusFormatted} bonus
                 </p>
                 <p className="text-xs text-gray-500 mt-0.5">
                   Verify your profile to earn more on every verdict

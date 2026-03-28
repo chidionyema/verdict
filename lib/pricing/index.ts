@@ -17,6 +17,7 @@ export {
   type ExpertTierLevel,
   type ExpertTier,
   type SecurityFeatures,
+  type RequestTierId,
   CURRENCIES,
   REGION_CURRENCY,
   PRICING_TIERS,
@@ -24,8 +25,9 @@ export {
   TIER_PRICES,
   ADDON_PRICES,
   EXPERT_TIERS,
-  EXPERT_TIER_PAYOUTS,
-  EXPERT_PAYOUTS, // @deprecated - use EXPERT_TIER_PAYOUTS
+  EXPERT_TIER_PAYOUTS, // @deprecated - use REQUEST_TIER_PAYOUTS
+  EXPERT_PAYOUTS, // @deprecated - use REQUEST_TIER_PAYOUTS
+  REQUEST_TIER_PAYOUTS,
   SYNTHESIS_PAYOUTS,
   TRACK_SECURITY,
   EXECUTIVE_EXPERT_CATEGORIES,
@@ -45,6 +47,12 @@ export {
   getStartingPrice,
   getPricingData,
   calculateTotal,
+  getExpertTierPayout,
+  getFormattedExpertPayout,
+  getExpertPayoutRange,
+  getRequestTierPayout,
+  getFormattedRequestTierPayout,
+  getRequestTierPayoutRange,
 } from './utils';
 
 // Re-export hooks

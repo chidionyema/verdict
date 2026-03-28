@@ -22,8 +22,10 @@ export default function EmailVerificationBanner({ className = '' }: EmailVerific
   const checkVerificationStatus = async () => {
     try {
       const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      
+      // Use getSession to avoid AuthSessionMissingError
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
+
       if (!user) return;
 
       const { data: profile } = await supabase

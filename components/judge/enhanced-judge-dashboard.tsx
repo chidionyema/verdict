@@ -7,11 +7,11 @@ import { TouchButton, TouchToggle } from '@/components/ui/touch-button';
 import { LoadingState } from '@/components/ui/loading-state';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { 
-  Clock, 
-  DollarSign, 
-  Star, 
-  TrendingUp, 
+import {
+  Clock,
+  DollarSign,
+  Star,
+  TrendingUp,
   Filter,
   Eye,
   MessageSquare,
@@ -19,6 +19,7 @@ import {
   Target,
   Zap
 } from 'lucide-react';
+import { useCurrency, formatPrice, EXPERT_TIER_PAYOUTS } from '@/lib/pricing';
 
 interface JudgeStats {
   isAvailable: boolean;
@@ -79,6 +80,10 @@ export function EnhancedJudgeDashboard() {
   const [queue, setQueue] = useState<QueueRequest[]>(MOCK_QUEUE);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isLoading, setIsLoading] = useState(false);
+  const { currency } = useCurrency();
+
+  // Get base payout rate from pricing config
+  const basePayoutCents = EXPERT_TIER_PAYOUTS.community[currency].perVerdict;
 
   const handleAvailabilityToggle = async (available: boolean) => {
     setIsLoading(true);
@@ -131,8 +136,8 @@ export function EnhancedJudgeDashboard() {
             onChange={handleAvailabilityToggle}
             label={stats.isAvailable ? "You're available to judge" : "You're currently unavailable"}
             description={
-              stats.isAvailable 
-                ? `${stats.queueCount} requests waiting • Earning potential: $${(stats.queueCount * 0.65).toFixed(2)}`
+              stats.isAvailable
+                ? `${stats.queueCount} requests waiting • Earning potential: ${formatPrice(stats.queueCount * basePayoutCents, currency)}`
                 : "Toggle on to start receiving verdict requests and earning money"
             }
             className="w-full"
@@ -300,7 +305,7 @@ export function EnhancedJudgeDashboard() {
                           <div className="flex items-center gap-3">
                             <div className="text-right">
                               <p className="text-sm font-medium text-green-600">
-                                +${request.payout.toFixed(2)}
+                                +{formatPrice(Math.round(request.payout * 100), currency)}
                               </p>
                               <p className="text-xs text-gray-500">per verdict</p>
                             </div>

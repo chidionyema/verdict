@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { X, DollarSign, Clock, Target, Zap, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createClient } from '@/lib/supabase/client';
+import { useCurrency, getExpertPayoutRange } from '@/lib/pricing';
 
 interface RecruitmentPrompt {
   id: string;
@@ -19,6 +20,7 @@ export function SmartJudgeRecruitment({ userId }: { userId?: string }) {
   const [showPrompt, setShowPrompt] = useState(false);
   const [currentPrompt, setCurrentPrompt] = useState<RecruitmentPrompt | null>(null);
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
+  const { currency } = useCurrency();
 
   useEffect(() => {
     if (!userId) return;
@@ -180,7 +182,7 @@ export function SmartJudgeRecruitment({ userId }: { userId?: string }) {
                 <div className="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <span className="text-green-600 text-xs">✓</span>
                 </div>
-                <span>Earn $0.60 - $2.00 per review</span>
+                <span>Earn {getExpertPayoutRange(currency)} per review</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-700">
                 <div className="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">

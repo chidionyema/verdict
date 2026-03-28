@@ -59,7 +59,7 @@ export function StreamlinedLanding() {
       </div>
 
       {/* SECTION 3: How It Works + Demo */}
-      <DemoSection trackEvent={trackEvent} />
+      <DemoSection pricing={pricing} trackEvent={trackEvent} />
 
       {/* SECTION 4: Use Cases */}
       <div className="bg-white">
@@ -103,9 +103,9 @@ export function StreamlinedLanding() {
 
       {/* Sticky CTA (mobile only) */}
       <StickyCTA
-        ctaText="Get Expert Verdicts"
+        ctaText={`Get Your Verdict — ${pricing.startingPrice}`}
         ctaLink="/submit"
-        secondaryText={`From ${pricing.startingPrice}`}
+        secondaryText="Expert verdicts in 48 hours"
         showTrust={true}
         onCTAClick={() => handleCTAClick('sticky_cta')}
       />
@@ -116,10 +116,17 @@ export function StreamlinedLanding() {
 // ============================================
 // SECTION 2: Demo Section
 // ============================================
-function DemoSection({ trackEvent }: { trackEvent: (eventName: string, properties?: Record<string, unknown>) => void }) {
+function DemoSection({ pricing, trackEvent }: { pricing: ReturnType<typeof usePricing>; trackEvent: (eventName: string, properties?: Record<string, unknown>) => void }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [activeStep, setActiveStep] = useState(0);
+
+  // Get price range from consumer tiers
+  const consumerTiers = pricing.tiers.filter(t => t.track === 'consumer');
+  const minPrice = pricing.startingPrice;
+  const maxPrice = consumerTiers.length > 0
+    ? consumerTiers[consumerTiers.length - 1].formattedPrice
+    : minPrice;
 
   const steps = [
     {
@@ -319,6 +326,21 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
               ))}
             </div>
           </div>
+        </motion.div>
+
+        {/* Pricing Preview */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: isInView ? 1 : 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-8 text-center"
+        >
+          <p className="text-gray-600">
+            Simple, transparent pricing: <span className="font-semibold text-gray-900">{minPrice}–{maxPrice}</span> per verdict.{' '}
+            <a href="#pricing" className="text-indigo-600 font-medium hover:underline">
+              See pricing details →
+            </a>
+          </p>
         </motion.div>
       </div>
     </section>

@@ -8,6 +8,7 @@ import GoogleOAuthButton from '@/components/GoogleOAuthButton';
 import { ReferralSignupFlow } from '@/components/referrals/ReferralSignupFlow';
 import { toast } from '@/components/ui/toast';
 import { DollarSign, Star, Users, MessageSquare, Clock, Shield, Mail, RefreshCw } from 'lucide-react';
+import { useCurrency, getExpertPayoutRange } from '@/lib/pricing';
 
 type SignupIntent = 'judge' | 'seeker' | 'general';
 
@@ -39,6 +40,7 @@ function SignupContent() {
   const [success, setSuccess] = useState(false);
   const [intent, setIntent] = useState<SignupIntent>('general');
 
+  const { currency } = useCurrency();
   const supabase = createClient();
 
   // Detect intent from localStorage or URL params
@@ -61,7 +63,7 @@ function SignupContent() {
       title: 'Apply as an Expert',
       subtitle: 'Join our network of verified professionals and earn by sharing your expertise',
       benefits: [
-        { icon: DollarSign, text: 'Earn $5-$25 per verdict' },
+        { icon: DollarSign, text: `Earn ${getExpertPayoutRange(currency)} per verdict` },
         { icon: Clock, text: '100% flexible schedule' },
         { icon: Star, text: 'Build your professional brand' },
       ],

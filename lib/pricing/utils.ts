@@ -10,6 +10,10 @@ import {
   PRICING_ADDONS,
   TIER_PRICES,
   ADDON_PRICES,
+  EXPERT_TIER_PAYOUTS,
+  REQUEST_TIER_PAYOUTS,
+  type ExpertTierLevel,
+  type RequestTierId,
   RegionalPrices,
 } from './config';
 
@@ -199,4 +203,75 @@ export function calculateTotal(
     formatted: formatPrice(subtotal, currency),
     breakdown,
   };
+}
+
+/**
+ * Get expert payout for a career tier
+ * This is what experts earn per verdict based on their tier level
+ */
+export function getExpertTierPayout(
+  tierId: ExpertTierLevel,
+  currency: CurrencyCode
+): { perVerdict: number; videoBonus: number } {
+  return EXPERT_TIER_PAYOUTS[tierId][currency];
+}
+
+/**
+ * Get formatted expert payout for a career tier
+ */
+export function getFormattedExpertPayout(
+  tierId: ExpertTierLevel,
+  currency: CurrencyCode
+): string {
+  const payout = getExpertTierPayout(tierId, currency);
+  return formatPrice(payout.perVerdict, currency);
+}
+
+/**
+ * Get the range of expert payouts (min to max)
+ * Returns formatted string like "$15-$150"
+ * @deprecated Use getRequestTierPayoutRange instead
+ */
+export function getExpertPayoutRange(currency: CurrencyCode): string {
+  const minPayout = formatPrice(EXPERT_TIER_PAYOUTS.community[currency].perVerdict, currency);
+  const maxPayout = formatPrice(EXPERT_TIER_PAYOUTS.executive[currency].perVerdict, currency);
+  return `${minPayout}-${maxPayout}`;
+}
+
+/**
+ * Get expert payout for a request tier
+ * This is what experts earn per verdict based on the REQUEST tier they're fulfilling
+ */
+export function getRequestTierPayout(
+  tierId: RequestTierId,
+  currency: CurrencyCode
+): { perVerdict: number; videoBonus: number } {
+  return REQUEST_TIER_PAYOUTS[tierId][currency];
+}
+
+/**
+ * Get formatted expert payout for a request tier
+ */
+export function getFormattedRequestTierPayout(
+  tierId: RequestTierId,
+  currency: CurrencyCode
+): string {
+  const payout = getRequestTierPayout(tierId, currency);
+  return formatPrice(payout.perVerdict, currency);
+}
+
+/**
+ * Get the range of expert payouts for consumer tiers (starter/standard to premium)
+ * Returns formatted string like "£10-£12"
+ * Excludes executive tier which is not yet launched
+ */
+export function getRequestTierPayoutRange(currency: CurrencyCode): string {
+  const minPayout = formatPrice(REQUEST_TIER_PAYOUTS.starter[currency].perVerdict, currency);
+  const maxPayout = formatPrice(REQUEST_TIER_PAYOUTS.premium[currency].perVerdict, currency);
+
+  // If same, just return the single value
+  if (minPayout === maxPayout) {
+    return minPayout;
+  }
+  return `${minPayout}-${maxPayout}`;
 }

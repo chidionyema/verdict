@@ -226,24 +226,24 @@ export const TIER_PRICES: Record<string, RegionalPrices> = {
     MXN: 99900,  // MX$999
   },
   standard: {
-    USD: 8900,   // $89
-    GBP: 7500,   // £75
-    EUR: 8500,   // €85
-    CAD: 11900,  // C$119
-    AUD: 13500,  // A$135
-    INR: 224900, // ₹2,249
-    BRL: 22900,  // R$229
-    MXN: 149900, // MX$1,499
+    USD: 9900,   // $99
+    GBP: 7900,   // £79
+    EUR: 8900,   // €89
+    CAD: 12900,  // C$129
+    AUD: 14900,  // A$149
+    INR: 249900, // ₹2,499
+    BRL: 24900,  // R$249
+    MXN: 169900, // MX$1,699
   },
   premium: {
-    USD: 12900,  // $129
-    GBP: 10900,  // £109
-    EUR: 12200,  // €122
-    CAD: 16900,  // C$169
-    AUD: 19500,  // A$195
-    INR: 324900, // ₹3,249
-    BRL: 32900,  // R$329
-    MXN: 219900, // MX$2,199
+    USD: 15900,  // $159
+    GBP: 12900,  // £129
+    EUR: 14900,  // €149
+    CAD: 19900,  // C$199
+    AUD: 23900,  // A$239
+    INR: 399900, // ₹3,999
+    BRL: 39900,  // R$399
+    MXN: 269900, // MX$2,699
   },
   // === EXECUTIVE TRACK ===
   executive: {
@@ -340,8 +340,8 @@ export interface ExpertTier {
 export const EXPERT_TIERS: ExpertTier[] = [
   {
     id: 'community',
-    name: 'Community Expert',
-    description: 'Verified professionals providing quality verdicts',
+    name: 'Verified Expert',
+    description: 'Verified professionals providing quality verdicts on consumer track requests',
     requirements: [
       'LinkedIn verification',
       'Background check passed',
@@ -352,19 +352,19 @@ export const EXPERT_TIERS: ExpertTier[] = [
   {
     id: 'senior',
     name: 'Senior Expert',
-    description: 'Top-rated experts with proven track record',
+    description: 'Top-rated verified experts with proven track record',
     requirements: [
       '50+ verdicts completed',
       '4.8+ average rating',
       '6+ months on platform',
       'Specialist credentials verified',
     ],
-    badgeColor: 'purple',
+    badgeColor: 'indigo',
   },
   {
     id: 'executive',
     name: 'Executive Expert',
-    description: 'Distinguished authorities with institutional credentials',
+    description: 'Distinguished authorities handling executive track requests',
     requirements: [
       'Invitation & vetting only',
       'Tenured professors, Former C-suite, Senior Partners',
@@ -373,7 +373,7 @@ export const EXPERT_TIERS: ExpertTier[] = [
       'Signed platform NDA',
       'Conflict of interest screening per request',
     ],
-    badgeColor: 'gold',
+    badgeColor: 'purple',
   },
 ];
 
@@ -450,32 +450,86 @@ export const EXECUTIVE_EXPERT_CATEGORIES = [
 ];
 
 /**
- * Expert payouts by tier level (in cents)
- * Higher tier = higher payout = better talent retention
+ * Expert payouts by REQUEST TIER (in cents)
+ *
+ * This is the PRIMARY payout config - experts earn based on which
+ * request tier they're fulfilling, not their career level.
+ *
+ * Starter/Standard: £10 per verdict
+ * Premium: £12 per verdict (higher quality expectations)
+ */
+export type RequestTierId = 'starter' | 'standard' | 'premium' | 'executive';
+
+export const REQUEST_TIER_PAYOUTS: Record<RequestTierId, Record<CurrencyCode, { perVerdict: number; videoBonus: number }>> = {
+  starter: {
+    USD: { perVerdict: 1200, videoBonus: 800 },    // $12 per verdict
+    GBP: { perVerdict: 1000, videoBonus: 600 },    // £10 per verdict
+    EUR: { perVerdict: 1100, videoBonus: 700 },    // €11 per verdict
+    CAD: { perVerdict: 1500, videoBonus: 1000 },   // C$15 per verdict
+    AUD: { perVerdict: 1700, videoBonus: 1100 },   // A$17 per verdict
+    INR: { perVerdict: 30000, videoBonus: 20000 }, // ₹300 per verdict
+    BRL: { perVerdict: 3000, videoBonus: 2000 },   // R$30 per verdict
+    MXN: { perVerdict: 20000, videoBonus: 12000 }, // MX$200 per verdict
+  },
+  standard: {
+    USD: { perVerdict: 1200, videoBonus: 800 },    // $12 per verdict
+    GBP: { perVerdict: 1000, videoBonus: 600 },    // £10 per verdict
+    EUR: { perVerdict: 1100, videoBonus: 700 },    // €11 per verdict
+    CAD: { perVerdict: 1500, videoBonus: 1000 },   // C$15 per verdict
+    AUD: { perVerdict: 1700, videoBonus: 1100 },   // A$17 per verdict
+    INR: { perVerdict: 30000, videoBonus: 20000 }, // ₹300 per verdict
+    BRL: { perVerdict: 3000, videoBonus: 2000 },   // R$30 per verdict
+    MXN: { perVerdict: 20000, videoBonus: 12000 }, // MX$200 per verdict
+  },
+  premium: {
+    USD: { perVerdict: 1500, videoBonus: 1000 },   // $15 per verdict
+    GBP: { perVerdict: 1200, videoBonus: 800 },    // £12 per verdict
+    EUR: { perVerdict: 1400, videoBonus: 900 },    // €14 per verdict
+    CAD: { perVerdict: 1800, videoBonus: 1200 },   // C$18 per verdict
+    AUD: { perVerdict: 2100, videoBonus: 1400 },   // A$21 per verdict
+    INR: { perVerdict: 40000, videoBonus: 25000 }, // ₹400 per verdict
+    BRL: { perVerdict: 4000, videoBonus: 2500 },   // R$40 per verdict
+    MXN: { perVerdict: 25000, videoBonus: 15000 }, // MX$250 per verdict
+  },
+  executive: {
+    USD: { perVerdict: 15000, videoBonus: 5000 },  // $150 per verdict (future)
+    GBP: { perVerdict: 12000, videoBonus: 4000 },  // £120 per verdict
+    EUR: { perVerdict: 14000, videoBonus: 4500 },  // €140 per verdict
+    CAD: { perVerdict: 19000, videoBonus: 6000 },  // C$190 per verdict
+    AUD: { perVerdict: 22000, videoBonus: 7000 },  // A$220 per verdict
+    INR: { perVerdict: 400000, videoBonus: 125000 }, // ₹4,000 per verdict
+    BRL: { perVerdict: 40000, videoBonus: 12500 }, // R$400 per verdict
+    MXN: { perVerdict: 250000, videoBonus: 80000 }, // MX$2,500 per verdict
+  },
+};
+
+/**
+ * @deprecated Use REQUEST_TIER_PAYOUTS instead
+ * Expert payouts by career tier level (legacy)
  */
 export const EXPERT_TIER_PAYOUTS: Record<ExpertTierLevel, Record<CurrencyCode, { perVerdict: number; videoBonus: number }>> = {
   community: {
-    USD: { perVerdict: 1500, videoBonus: 1000 },   // $15 per verdict, +$10 for video
+    USD: { perVerdict: 1200, videoBonus: 800 },    // $12 per verdict (base rate)
+    GBP: { perVerdict: 1000, videoBonus: 600 },    // £10 per verdict
+    EUR: { perVerdict: 1100, videoBonus: 700 },
+    CAD: { perVerdict: 1500, videoBonus: 1000 },
+    AUD: { perVerdict: 1700, videoBonus: 1100 },
+    INR: { perVerdict: 30000, videoBonus: 20000 },
+    BRL: { perVerdict: 3000, videoBonus: 2000 },
+    MXN: { perVerdict: 20000, videoBonus: 12000 },
+  },
+  senior: {
+    USD: { perVerdict: 1500, videoBonus: 1000 },   // $15 per verdict (future tier)
     GBP: { perVerdict: 1200, videoBonus: 800 },
     EUR: { perVerdict: 1400, videoBonus: 900 },
     CAD: { perVerdict: 1800, videoBonus: 1200 },
-    AUD: { perVerdict: 2000, videoBonus: 1400 },
+    AUD: { perVerdict: 2100, videoBonus: 1400 },
     INR: { perVerdict: 40000, videoBonus: 25000 },
     BRL: { perVerdict: 4000, videoBonus: 2500 },
     MXN: { perVerdict: 25000, videoBonus: 15000 },
   },
-  senior: {
-    USD: { perVerdict: 4000, videoBonus: 2000 },   // $40 per verdict, +$20 for video
-    GBP: { perVerdict: 3200, videoBonus: 1600 },
-    EUR: { perVerdict: 3700, videoBonus: 1800 },
-    CAD: { perVerdict: 5000, videoBonus: 2500 },
-    AUD: { perVerdict: 5800, videoBonus: 2900 },
-    INR: { perVerdict: 100000, videoBonus: 50000 },
-    BRL: { perVerdict: 10000, videoBonus: 5000 },
-    MXN: { perVerdict: 65000, videoBonus: 32000 },
-  },
   executive: {
-    USD: { perVerdict: 15000, videoBonus: 5000 },  // $150 per verdict, +$50 for video
+    USD: { perVerdict: 15000, videoBonus: 5000 },  // $150 per verdict (future tier)
     GBP: { perVerdict: 12000, videoBonus: 4000 },
     EUR: { perVerdict: 14000, videoBonus: 4500 },
     CAD: { perVerdict: 19000, videoBonus: 6000 },
@@ -503,7 +557,7 @@ export const SYNTHESIS_PAYOUTS: Record<CurrencyCode, number> = {
 
 /**
  * Calculate margin for a tier
- * Accounts for expert tier level, included add-ons, and video
+ * Uses REQUEST_TIER_PAYOUTS - experts are paid based on the request tier, not career tier
  */
 export function calculateMargin(
   tierId: string,
@@ -516,8 +570,9 @@ export function calculateMargin(
   const revenue = TIER_PRICES[tierId][currency];
   const breakdown: Record<string, number> = {};
 
-  // Get payout rates based on this tier's expert level
-  const expertPayouts = EXPERT_TIER_PAYOUTS[tier.expertTier][currency];
+  // Get payout rates based on the REQUEST tier (not career tier)
+  const requestTierId = tierId as RequestTierId;
+  const expertPayouts = REQUEST_TIER_PAYOUTS[requestTierId]?.[currency] || REQUEST_TIER_PAYOUTS.starter[currency];
 
   // Calculate expert costs (check if video is included in tier or passed as option)
   const hasVideo = options.includeVideo || tier.includedAddons?.includes('video_verdicts');

@@ -25,8 +25,10 @@ function MonitoringProviderInner({
     const setupUserContext = async () => {
       try {
         const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
-        
+        // Use getSession to avoid AuthSessionMissingError
+        const { data: { session } } = await supabase.auth.getSession();
+        const user = session?.user;
+
         if (user) {
           // Get user profile for additional context
           const { data: profile } = await supabase

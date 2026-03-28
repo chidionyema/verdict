@@ -24,6 +24,7 @@ import {
   Trophy,
   PartyPopper,
 } from 'lucide-react';
+import { useCurrency, getFormattedExpertPayout, EXPERT_TIER_PAYOUTS } from '@/lib/pricing';
 
 // Animated illustration components
 function FloatingIllustration({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -457,16 +458,18 @@ interface NoEarningsYetProps {
 
 export function NoEarningsYet({ verdictsGiven = 0, minimumPayout = 2000 }: NoEarningsYetProps) {
   const router = useRouter();
+  const { currency } = useCurrency();
 
-  // Earnings rates by tier
+  // Earnings rates by tier from pricing config
   const earningsInfo = [
-    { tier: 'Community', rate: '$0.60', color: 'bg-gray-100 text-gray-700' },
-    { tier: 'Standard', rate: '$1.00', color: 'bg-blue-100 text-blue-700' },
-    { tier: 'Expert', rate: '$2.00+', color: 'bg-purple-100 text-purple-700' },
+    { tier: 'Community', rate: getFormattedExpertPayout('community', currency), color: 'bg-gray-100 text-gray-700' },
+    { tier: 'Senior', rate: getFormattedExpertPayout('senior', currency), color: 'bg-blue-100 text-blue-700' },
+    { tier: 'Executive', rate: getFormattedExpertPayout('executive', currency), color: 'bg-purple-100 text-purple-700' },
   ];
 
-  // Calculate potential earnings
-  const potentialEarnings = verdictsGiven * 0.8; // Average between community and standard
+  // Calculate potential earnings using pricing config (community rate)
+  const communityRateCents = EXPERT_TIER_PAYOUTS.community[currency].perVerdict;
+  const potentialEarningsCents = verdictsGiven * communityRateCents;
 
   return (
     <EmptyStateWrapper>
@@ -513,21 +516,21 @@ export function NoEarningsYet({ verdictsGiven = 0, minimumPayout = 2000 }: NoEar
           <div className="flex justify-between items-center mb-3">
             <span className="text-sm text-gray-600">Progress to payout</span>
             <span className="text-sm font-medium text-gray-900">
-              ${potentialEarnings.toFixed(2)} / ${(minimumPayout / 100).toFixed(2)}
+              {(potentialEarningsCents / 100).toFixed(2)} / {(minimumPayout / 100).toFixed(2)}
             </span>
           </div>
           <div className="h-3 bg-gray-200 rounded-full overflow-hidden mb-2">
             <motion.div
               className="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full"
               initial={{ width: 0 }}
-              animate={{ width: `${Math.min((potentialEarnings / (minimumPayout / 100)) * 100, 100)}%` }}
+              animate={{ width: `${Math.min((potentialEarningsCents / minimumPayout) * 100, 100)}%` }}
               transition={{ duration: 0.5 }}
             />
           </div>
           <p className="text-xs text-gray-500">
-            {potentialEarnings >= minimumPayout / 100
+            {potentialEarningsCents >= minimumPayout
               ? 'You can request a payout!'
-              : `${Math.ceil(((minimumPayout / 100) - potentialEarnings) / 0.8)} more verdicts to reach minimum`}
+              : `${Math.ceil((minimumPayout - potentialEarningsCents) / communityRateCents)} more verdicts to reach minimum`}
           </p>
         </div>
 

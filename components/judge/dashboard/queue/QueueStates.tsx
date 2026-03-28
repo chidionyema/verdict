@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Clock, XCircle, RefreshCw, Inbox, Sparkles, ArrowRight, TrendingUp, Shield } from 'lucide-react';
+import { useCurrency, getFormattedExpertPayout } from '@/lib/pricing';
 
 export function QueueLoading() {
   return (
@@ -88,6 +89,7 @@ interface EmptyQueueProps {
 export function EmptyQueue({ onRefresh, totalVerdicts = 0, verificationTierIndex = 0, onVerificationClick }: EmptyQueueProps) {
   const router = useRouter();
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const { currency } = useCurrency();
 
   const isNewJudge = totalVerdicts === 0;
   const currentHour = new Date().getHours();
@@ -188,7 +190,7 @@ export function EmptyQueue({ onRefresh, totalVerdicts = 0, verificationTierIndex
                   Perfect time to get verified
                 </p>
                 <p className="text-xs text-amber-700 mt-0.5">
-                  Takes 2 minutes. Earn <strong>$0.75</strong> instead of $0.60 per verdict.
+                  Takes 2 minutes. Earn <strong>{getFormattedExpertPayout('senior', currency)}</strong> instead of {getFormattedExpertPayout('community', currency)} per verdict.
                 </p>
                 <button
                   onClick={onVerificationClick}

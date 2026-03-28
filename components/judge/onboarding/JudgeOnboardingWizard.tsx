@@ -21,6 +21,7 @@ import {
   Zap,
   RotateCcw,
 } from 'lucide-react';
+import { useCurrency, getExpertPayoutRange } from '@/lib/pricing';
 
 interface JudgeOnboardingWizardProps {
   onComplete: () => void;
@@ -143,6 +144,7 @@ export function JudgeOnboardingWizard({ onComplete }: JudgeOnboardingWizardProps
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showCorrectAnswers, setShowCorrectAnswers] = useState(false);
+  const { currency } = useCurrency();
 
   // Touch swipe support
   const touchStartX = useRef<number | null>(null);
@@ -343,7 +345,7 @@ export function JudgeOnboardingWizard({ onComplete }: JudgeOnboardingWizardProps
           <div className="grid grid-cols-3 gap-4 mb-8">
             <div className="p-4 bg-green-50 rounded-xl">
               <DollarSign className="h-8 w-8 text-green-600 mx-auto mb-2" />
-              <div className="font-semibold text-gray-900">$0.60-$2</div>
+              <div className="font-semibold text-gray-900">{getExpertPayoutRange(currency)}</div>
               <div className="text-sm text-gray-500">per verdict</div>
             </div>
             <div className="p-4 bg-blue-50 rounded-xl">

@@ -24,13 +24,14 @@ export default function FloatingActionButton({ className = '' }: FloatingActionB
 
     try {
       const supabase = createClient();
-      
-      const getUser = async () => {
-        const { data: { user } } = await supabase.auth.getUser();
-        setUser(user);
+
+      // Use getSession to avoid AuthSessionMissingError
+      const getUserSession = async () => {
+        const { data: { session } } = await supabase.auth.getSession();
+        setUser(session?.user ?? null);
       };
 
-      getUser();
+      getUserSession();
 
       const {
         data: { subscription },

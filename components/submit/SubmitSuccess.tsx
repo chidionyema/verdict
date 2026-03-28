@@ -8,6 +8,7 @@ import { SubmissionData, TIERS, CATEGORIES } from './types';
 import { Confetti, playSuccessSound, triggerHaptic } from '@/components/ui/Confetti';
 import { createClient } from '@/lib/supabase/client';
 import Link from 'next/link';
+import { useCurrency, getExpertPayoutRange } from '@/lib/pricing';
 
 interface SubmitSuccessProps {
   requestId: string;
@@ -117,6 +118,7 @@ export function SubmitSuccess({ requestId, data, creditsUsed, isFirstSubmission 
   const [showFirstSubmissionModal, setShowFirstSubmissionModal] = useState(isFirstSubmission);
   const [remainingCredits, setRemainingCredits] = useState<number | null>(null);
 
+  const { currency } = useCurrency();
   const tier = TIERS.find(t => t.id === data.tier);
   const category = CATEGORIES.find(c => c.id === data.category);
 
@@ -351,7 +353,7 @@ export function SubmitSuccess({ requestId, data, creditsUsed, isFirstSubmission 
               <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
                 <span className="flex items-center gap-1">
                   <DollarSign className="h-3 w-3" />
-                  Earn $0.60-$2.00 per verdict
+                  Earn {getExpertPayoutRange(currency)} per verdict
                 </span>
                 <span className="flex items-center gap-1">
                   <Users className="h-3 w-3" />

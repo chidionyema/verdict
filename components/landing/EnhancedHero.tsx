@@ -44,7 +44,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
       headline: "Real experts.",
       subheadline: "Real stakes. Real verdicts.",
       description: "When you need more than a Google search or Reddit thread — get structured perspective from verified professionals who've navigated decisions like yours.",
-      cta: "Get Your Verdict",
+      cta: `Get Your Verdict — From ${startingPrice}`,
       secondaryCta: "See How It Works",
     },
     B: {
@@ -52,7 +52,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
       headline: "Decide with clarity.",
       subheadline: "Backed by professionals.",
       description: "Career moves. Relationship crossroads. Financial inflection points. Get 3-5 expert verdicts with detailed reasoning.",
-      cta: "Get Your Verdict",
+      cta: `Get Your Verdict — From ${startingPrice}`,
       secondaryCta: "See How It Works",
     }
   };

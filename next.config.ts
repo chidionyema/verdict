@@ -25,6 +25,27 @@ const nextConfig: NextConfig = {
   // Performance optimizations
   compress: true,
   poweredByHeader: false,
+
+  // Redirects: /judge/* → /experts/*
+  async redirects() {
+    return [
+      // Main judge routes → experts
+      { source: '/judge', destination: '/experts/dashboard', permanent: true },
+      { source: '/judge/qualify', destination: '/experts/apply', permanent: true },
+      { source: '/judge/earnings', destination: '/experts/earnings', permanent: true },
+      { source: '/judge/performance', destination: '/experts/performance', permanent: true },
+      { source: '/judge/history', destination: '/experts/history', permanent: true },
+      { source: '/judge/verify', destination: '/experts/verify', permanent: true },
+      { source: '/judge/my-verdicts', destination: '/experts/history', permanent: true },
+      { source: '/judge/requests/:id', destination: '/experts/verdict/:id', permanent: true },
+      { source: '/judge/verdict/:id', destination: '/experts/verdict/:id', permanent: true },
+      // Catch-all for any other /judge routes
+      { source: '/judge/:path*', destination: '/experts/:path*', permanent: true },
+      // Legacy routes
+      { source: '/become-a-judge', destination: '/experts', permanent: true },
+      { source: '/become-an-expert', destination: '/experts', permanent: true },
+    ];
+  },
   
   // Vercel-specific optimizations
   serverExternalPackages: ['@supabase/supabase-js'],

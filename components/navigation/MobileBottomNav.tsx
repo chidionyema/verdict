@@ -21,7 +21,9 @@ export function MobileBottomNav({ className = '' }: MobileBottomNavProps) {
 
       try {
         const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        // Use getSession to avoid AuthSessionMissingError
+        const { data: { session } } = await supabase.auth.getSession();
+        const user = session?.user;
 
         if (user) {
           setIsAuthenticated(true);

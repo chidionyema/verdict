@@ -400,5 +400,79 @@
       "verdictReady": "您的评判已准备就绪！",
       "newRequest": "新的评审请求可用"
     }
+  },
+  "Experts": {
+    "hero": {
+      "badge": "Join {count}+ verified experts earning on AskVerdict",
+      "title": "Share your expertise.",
+      "titleHighlight": "Earn on your terms.",
+      "subtitle": "Help people make better decisions. Write verdicts on topics you know. Earn {minPayout}-{maxPayout} per verdict based on your expertise tier.",
+      "applyCta": "Apply to Join",
+      "learnMoreCta": "See How It Works"
+    },
+    "stats": {
+      "paidToExperts": "Paid to experts",
+      "avgResponseTime": "Avg. response time",
+      "expertSatisfaction": "Expert satisfaction",
+      "activeExperts": "Active experts"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "subtitle": "Join our expert network in three simple steps",
+      "step1Title": "1. Apply & Verify",
+      "step1Description": "Complete our application with your professional background. We verify credentials via LinkedIn and professional references.",
+      "step2Title": "2. Get Matched",
+      "step2Description": "Receive requests that match your expertise areas. Choose which ones to respond to based on your availability.",
+      "step3Title": "3. Earn Money",
+      "step3Description": "Write thoughtful verdicts and get paid. Earnings range from {minPayout}-{maxPayout} per verdict based on your tier."
+    },
+    "tiers": {
+      "title": "Expert tiers & earnings",
+      "subtitle": "Grow your earnings as you prove your expertise",
+      "perVerdict": "per verdict",
+      "mostCommon": "Most Common",
+      "community": {
+        "name": "Community",
+        "requirement1": "Complete verification",
+        "requirement2": "Pass quality guidelines",
+        "requirement3": "Active professional profile"
+      },
+      "senior": {
+        "name": "Senior",
+        "requirement1": "50+ verdicts completed",
+        "requirement2": "4.8+ average rating",
+        "requirement3": "6+ months tenure"
+      },
+      "executive": {
+        "name": "Executive",
+        "requirement1": "Institutional credentials",
+        "requirement2": "Invitation only",
+        "requirement3": "Executive-tier requests"
+      }
+    },
+    "benefits": {
+      "title": "Why experts choose AskVerdict",
+      "flexibleSchedule": "Flexible Schedule",
+      "flexibleScheduleDesc": "Work when you want. No minimum hours.",
+      "fairCompensation": "Fair Compensation",
+      "fairCompensationDesc": "{minPayout}-{maxPayout} per verdict. Weekly payouts.",
+      "anonymous": "100% Anonymous",
+      "anonymousDesc": "Your identity is never shared with requesters.",
+      "careerGrowth": "Career Growth",
+      "careerGrowthDesc": "Build your reputation. Climb the tiers.",
+      "meaningfulWork": "Meaningful Work",
+      "meaningfulWorkDesc": "Help real people make important decisions.",
+      "expertCommunity": "Expert Community",
+      "expertCommunityDesc": "Join a network of verified professionals.",
+      "recognition": "Recognition",
+      "recognitionDesc": "Top experts featured and celebrated.",
+      "simplePlatform": "Simple Platform",
+      "simplePlatformDesc": "Clean interface. No bureaucracy."
+    },
+    "cta": {
+      "title": "Ready to share your expertise?",
+      "subtitle": "Join hundreds of professionals earning on their own terms. Application takes 5 minutes.",
+      "button": "Apply Now"
+    }
   }
 }

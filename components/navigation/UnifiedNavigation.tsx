@@ -53,18 +53,24 @@ export function UnifiedNavigation() {
   const userMenuRef = useRef<HTMLDivElement>(null);
   const userMenuButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Check if we're on expert pages - they have their own navigation
+  const isExpertPage = pathname?.startsWith('/experts');
+
   useEffect(() => {
+    // Skip auth initialization on expert pages to avoid duplicate calls
+    if (isExpertPage) return;
     initializeUser();
-  }, []);
+  }, [isExpertPage]);
 
   const initializeUser = async () => {
     try {
       const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      if (user) {
-        setUser(user);
-        
+      // Use getSession to avoid AuthSessionMissingError
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (session?.user) {
+        setUser(session.user);
+
         // Get unified profile data
         const { data: profileData } = await supabase
           .from('profiles')
@@ -72,9 +78,9 @@ export function UnifiedNavigation() {
             id, credits, display_name, avatar_url,
             total_submissions, total_reviews
           `)
-          .eq('id', user.id)
+          .eq('id', session.user.id)
           .single();
-          
+
         setProfile(profileData);
       }
     } catch (error) {
@@ -95,7 +101,7 @@ export function UnifiedNavigation() {
     if (!user) {
       // Anonymous users: simple discovery
       return [
-        { href: '/judge', label: 'Judge', icon: Users, description: 'Help others get feedback' },
+        { href: '/experts', label: 'Become an Expert', icon: Users, description: 'Help others get feedback' },
         { href: '/', label: 'How it Works', icon: MessageSquare, description: 'Learn the process' }
       ];
     }
@@ -122,11 +128,11 @@ export function UnifiedNavigation() {
     // Show help/earn after user understands core value
     if (userState !== 'NEW') {
       items.push({
-        href: '/judge',
+        href: '/experts',
         label: TERMINOLOGY.NAV.JUDGE,
         icon: Users,
-        active: pathname === '/judge',
-        description: 'Judge others and earn credits',
+        active: pathname?.startsWith('/experts'),
+        description: 'Help others and earn credits',
         badge: profile?.credits ? undefined : 'Earn'
       });
     }
@@ -208,6 +214,11 @@ export function UnifiedNavigation() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Don't render on expert pages - they have their own ExpertNavigation
+  if (isExpertPage) {
+    return null;
+  }
 
   if (loading) {
     return (
@@ -445,10 +456,10 @@ function MobileBottomNav({ pathname }: { pathname: string | null }) {
       active: pathname === '/dashboard' || pathname === '/workspace',
     },
     {
-      href: '/judge',
+      href: '/experts',
       label: 'Earn',
       icon: Users,
-      active: pathname === '/judge' || pathname?.startsWith('/judge/'),
+      active: pathname?.startsWith('/experts'),
     },
     {
       href: '/submit',
@@ -472,7 +483,7 @@ function MobileBottomNav({ pathname }: { pathname: string | null }) {
   ];
 
   // Hide on auth and detail pages
-  const hiddenPaths = ['/auth', '/onboarding', '/judge/requests/', '/requests/'];
+  const hiddenPaths = ['/auth', '/onboarding', '/experts/verdict/', '/requests/'];
   const shouldHide = hiddenPaths.some(path => pathname?.startsWith(path));
   if (shouldHide) return null;
 

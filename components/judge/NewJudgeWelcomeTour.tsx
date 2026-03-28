@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
@@ -14,13 +14,16 @@ import {
   CheckCircle,
   PartyPopper,
 } from 'lucide-react';
+import { usePricing, getRequestTierPayoutRange } from '@/lib/pricing';
 
 interface NewJudgeWelcomeTourProps {
   onComplete: () => void;
   onSkip: () => void;
 }
 
-const TOUR_STEPS = [
+// Tour steps are now created dynamically with formatted payouts
+const createTourSteps = (payout: string) => {
+  return [
   {
     id: 'welcome',
     title: 'Welcome, Judge!',
@@ -52,21 +55,21 @@ const TOUR_STEPS = [
     icon: DollarSign,
     color: 'green',
     tips: [
-      'Community requests: $0.60 per verdict',
-      'Standard requests: $1.00 per verdict',
-      'Verified judges earn up to 50% more!',
+      `Earn ${payout} per verdict`,
+      'Weekly payouts via Stripe',
+      'No minimum hours required',
     ],
   },
   {
     id: 'progress',
-    title: 'Unlock Higher Earnings',
-    description: 'Complete your profile verification to unlock bonus earnings. The more verified you are, the more you earn per verdict.',
+    title: 'Build Your Reputation',
+    description: 'Complete your profile verification to qualify for more request types and build your expert reputation.',
     icon: TrendingUp,
     color: 'purple',
     tips: [
       'Complete profile = qualify for all requests',
-      'LinkedIn verified = +25% bonus earnings',
-      'Expert verified = +50% bonus earnings',
+      'Higher ratings = more requests matched',
+      'LinkedIn verification boosts credibility',
     ],
   },
   {
@@ -81,7 +84,8 @@ const TOUR_STEPS = [
       'Be kind but honest',
     ],
   },
-];
+  ];
+};
 
 const colorClasses: Record<string, { bg: string; border: string; icon: string; button: string }> = {
   indigo: {
@@ -119,6 +123,13 @@ const colorClasses: Record<string, { bg: string; border: string; icon: string; b
 export function NewJudgeWelcomeTour({ onComplete, onSkip }: NewJudgeWelcomeTourProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const { currency } = usePricing();
+
+  // Create tour steps with formatted payout range
+  const TOUR_STEPS = useMemo(() => {
+    const payout = getRequestTierPayoutRange(currency);
+    return createTourSteps(payout);
+  }, [currency]);
 
   const step = TOUR_STEPS[currentStep];
   const colors = colorClasses[step.color];

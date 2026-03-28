@@ -136,9 +136,10 @@ export default function Navigation() {
 
     try {
       const supabase = createClient();
-      
-      // Get initial user
-      supabase.auth.getUser().then(({ data: { user } }) => {
+
+      // Get initial session to avoid AuthSessionMissingError
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        const user = session?.user ?? null;
         setUser(user);
         if (user) {
           fetchUserData(user.id);
