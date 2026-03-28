@@ -10,7 +10,8 @@ import {
   Camera,
   Lightbulb,
   ArrowRight,
-  CheckCircle
+  CheckCircle,
+  DollarSign
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -93,20 +94,36 @@ const USE_CASES: UseCase[] = [
     borderColor: 'border-emerald-200'
   },
   {
-    id: 'style',
+    id: 'image',
     icon: Shirt,
-    emoji: '👔',
-    title: 'Professional Image',
+    emoji: '📸',
+    title: 'Image Consultation',
     subtitle: 'First impressions matter',
-    description: 'Get expert feedback on interview outfits, headshots, and professional presence',
+    description: 'Expert feedback on how you present yourself — professionally and personally',
     examples: [
       'Is this outfit right for my interview?',
-      'Which headshot looks most professional?',
-      'Does my LinkedIn photo convey authority?'
+      'Which dating profile photo works best?',
+      'Does my headshot convey confidence?'
     ],
     color: 'text-amber-600',
     bgColor: 'bg-amber-50',
     borderColor: 'border-amber-200'
+  },
+  {
+    id: 'finance',
+    icon: DollarSign,
+    emoji: '💰',
+    title: 'Finance & Money',
+    subtitle: 'Protect your wealth',
+    description: 'Expert perspectives on major financial decisions before you commit',
+    examples: [
+      'Should I buy or rent this home?',
+      'Is this investment worth the risk?',
+      'How do I negotiate this deal?'
+    ],
+    color: 'text-green-600',
+    bgColor: 'bg-green-50',
+    borderColor: 'border-green-200'
   }
 ];
 
@@ -227,7 +244,8 @@ export function UseCases({
                 activeUseCase.id === 'relationship' && "from-pink-500 to-rose-500",
                 activeUseCase.id === 'business' && "from-purple-500 to-violet-500",
                 activeUseCase.id === 'life' && "from-emerald-500 to-teal-500",
-                activeUseCase.id === 'style' && "from-amber-500 to-orange-500"
+                activeUseCase.id === 'image' && "from-amber-500 to-orange-500",
+                activeUseCase.id === 'finance' && "from-green-500 to-emerald-500"
               )}
             >
               Get {activeUseCase.title} Feedback
