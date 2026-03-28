@@ -37,7 +37,6 @@ import { ReviewerDisplay } from '@/components/experts/ExpertBadge';
 import { HelpfulnessRating } from '@/components/reputation/HelpfulnessRating';
 import { JudgeFeedbackRating } from '@/components/feedback/JudgeFeedbackRating';
 import { JudgeCredibilityBadge } from '@/components/reputation/JudgeCredibilityBadge';
-import ConsensusAnalysis from '@/components/consensus/ConsensusAnalysis';
 import { FirstTimeHint } from '@/components/ui/TerminologyTooltip';
 import { RequestActions } from '@/components/request/RequestActions';
 import {
@@ -979,16 +978,6 @@ export default function RequestDetailPage({
               )}
             </div>
           </div>
-
-          {/* Consensus Analysis for Pro Tier */}
-          {request.request_tier === 'pro' && request.status === 'closed' && (
-            <div className="lg:col-span-2 mb-6">
-              <ConsensusAnalysis
-                requestId={request.id}
-                requestTier={request.request_tier || 'community'}
-              />
-            </div>
-          )}
 
           {/* Verdicts List */}
           <div className="lg:col-span-2" id="verdicts-section">

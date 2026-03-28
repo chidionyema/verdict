@@ -4,7 +4,6 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { CheckCircle, Clock, Star, TrendingUp } from 'lucide-react';
 import OutcomePrediction from '@/components/OutcomePrediction';
-import ViralGrowthHub from '@/components/ViralGrowthHub';
 import QualityScoring from '@/components/QualityScoring';
 import { RealTimeWaitingStatus } from '@/components/request/RealTimeWaitingStatus';
 import { VERDICT_TIER_PRICING } from '@/lib/validations';
@@ -173,15 +172,6 @@ function SuccessContent() {
               />
             </div>
 
-            {/* Viral Growth Hub */}
-            <div className="bg-white rounded-xl shadow-sm p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Share Your Journey</h3>
-              <ViralGrowthHub
-                requestId={requestData.requestId}
-                verdictRating={requestData.estimatedRating}
-                category={requestData.category}
-              />
-            </div>
           </div>
         )}
 

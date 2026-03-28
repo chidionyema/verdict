@@ -1,10 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Share2, Download, Copy, ExternalLink, Flame, Zap, TrendingUp } from 'lucide-react';
-import { ViralSharePopup } from '@/components/viral/ViralSharePopup';
-import { useViralSharing } from '@/hooks/useViralSharing';
 import { toast } from '@/components/ui/toast';
 import type { Database } from '@/lib/database.types';
 
@@ -20,45 +18,11 @@ interface RoastResultsProps {
 
 export function RoastResults({ request, currentUserId }: RoastResultsProps) {
   const router = useRouter();
-  const [shareModalOpen, setShareModalOpen] = useState(false);
   const [copiedToClipboard, setCopiedToClipboard] = useState(false);
-  
-  const {
-    shouldShowViralPopup,
-    setShouldShowViralPopup,
-    currentRoastData,
-    generateShareContent,
-    triggerViralShare,
-    markAsShared
-  } = useViralSharing();
 
   const isOwner = currentUserId === request.user_id;
   const roasts = request.feedback_responses || [];
   const avgRating = roasts.length > 0 ? roasts.reduce((sum, r) => sum + (r.rating || 0), 0) / roasts.length : 0;
-
-  // Auto-trigger viral sharing for completed roasts
-  useEffect(() => {
-    if (isOwner && roasts.length >= 3) {
-      const roastData = {
-        id: request.id,
-        question: request.question || 'My submission',
-        category: request.category || 'general',
-        avgRating,
-        totalRoasts: roasts.length,
-        roasts: roasts.map(r => ({
-          feedback: r.feedback || '',
-          rating: r.rating || 0
-        }))
-      };
-
-      // Trigger viral share popup after component mounts
-      const timer = setTimeout(() => {
-        triggerViralShare(roastData);
-      }, 2000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isOwner, roasts.length, request.id, avgRating, triggerViralShare]);
 
   const generateShareableContent = () => {
     const avgRating = roasts.reduce((sum, r) => sum + (r.rating || 0), 0) / roasts.length;
@@ -273,20 +237,6 @@ Try it yourself at askverdict.com 👀
         </button>
       </div>
 
-      {/* Viral Share Popup */}
-      {currentRoastData && (
-        <ViralSharePopup
-          isOpen={shouldShowViralPopup}
-          onClose={() => setShouldShowViralPopup(false)}
-          shareContent={generateShareContent(currentRoastData)}
-          roastData={{
-            question: currentRoastData.question,
-            avgRating: currentRoastData.avgRating,
-            totalRoasts: currentRoastData.totalRoasts,
-            category: currentRoastData.category
-          }}
-        />
-      )}
     </div>
   );
 }
