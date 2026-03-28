@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, ChevronLeft, ChevronRight, Quote, Verified, Briefcase, Heart, Camera, Mail, Shirt } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote, Verified, Briefcase, Heart, Camera, Mail, Shirt, DollarSign } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface Testimonial {
@@ -10,7 +10,7 @@ interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  category: 'dating' | 'career' | 'style' | 'business' | 'general';
+  category: 'finance' | 'business' | 'career' | 'relationship' | 'life' | 'image';
   rating: number;
   avatarGradient: string;
   helpful?: number;
@@ -19,13 +19,13 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
-    quote: "I was torn between two startup offers for weeks. Got verdicts from 3 career experts — they unanimously said take the smaller company. Six months later, my equity is worth more than my old salary.",
-    name: "Senior Engineer",
-    role: "Career Decision",
-    category: 'career',
+    quote: "Agonized for months over whether to buy vs rent in this market. Got verdicts from 3 financial experts — their analysis on opportunity cost changed my whole perspective. Saved me from a huge mistake.",
+    name: "Tech Lead",
+    role: "Home Purchase Decision",
+    category: 'finance',
     rating: 5,
-    avatarGradient: "from-blue-400 to-indigo-500",
-    helpful: 47
+    avatarGradient: "from-green-400 to-emerald-500",
+    helpful: 52
   },
   {
     id: '2',
@@ -39,30 +39,30 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: '3',
-    quote: "Was about to end a 5-year relationship over a recurring conflict. Got verdicts from relationship experts — they helped me see I was projecting work stress. We worked it out.",
-    name: "Product Manager",
-    role: "Relationship Decision",
-    category: 'dating',
+    quote: "I was torn between two startup offers for weeks. Got verdicts from 3 career experts — they unanimously said take the smaller company. Six months later, my equity is worth more than my old salary.",
+    name: "Senior Engineer",
+    role: "Career Decision",
+    category: 'career',
     rating: 5,
-    avatarGradient: "from-pink-400 to-rose-500",
-    helpful: 31
+    avatarGradient: "from-blue-400 to-indigo-500",
+    helpful: 47
   },
   {
     id: '4',
-    quote: "Debating whether to leave Big Tech for a director role at a Series B. The expert panel helped me understand the risk/reward tradeoff. Took the leap — no regrets.",
-    name: "Engineering Director",
-    role: "Career Pivot",
-    category: 'career',
+    quote: "Was about to end a 5-year relationship over a recurring conflict. Got verdicts from relationship experts — they helped me see I was projecting work stress. We worked it out.",
+    name: "Product Manager",
+    role: "Relationship Decision",
+    category: 'relationship',
     rating: 5,
-    avatarGradient: "from-emerald-400 to-teal-500",
-    helpful: 23
+    avatarGradient: "from-pink-400 to-rose-500",
+    helpful: 31
   },
   {
     id: '5',
     quote: "Had to decide whether to move across the country for my partner's career opportunity. The experts helped us think through logistics I hadn't considered. Best decision we made.",
     name: "Marketing Lead",
     role: "Life Decision",
-    category: 'general',
+    category: 'life',
     rating: 5,
     avatarGradient: "from-orange-400 to-amber-500",
     helpful: 19
@@ -70,19 +70,21 @@ const TESTIMONIALS: Testimonial[] = [
 ];
 
 const categoryIcons = {
-  dating: Heart,
-  career: Briefcase,
-  style: Shirt,
+  finance: DollarSign,
   business: Mail,
-  general: Star
+  career: Briefcase,
+  relationship: Heart,
+  life: Camera,
+  image: Shirt
 };
 
 const categoryLabels = {
-  dating: 'Dating Profile',
+  finance: 'Finance & Money',
+  business: 'Business & Startup',
   career: 'Career Decision',
-  style: 'Style Check',
-  business: 'Business',
-  general: 'General'
+  relationship: 'Relationship',
+  life: 'Life Decision',
+  image: 'Image Consultation'
 };
 
 interface TestimonialsProps {
@@ -229,19 +231,21 @@ function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; ind
       <div className="flex items-center gap-2 mb-4">
         <div className={cn(
           "w-8 h-8 rounded-lg flex items-center justify-center",
-          testimonial.category === 'dating' && "bg-pink-100",
-          testimonial.category === 'career' && "bg-blue-100",
-          testimonial.category === 'style' && "bg-emerald-100",
+          testimonial.category === 'finance' && "bg-green-100",
           testimonial.category === 'business' && "bg-purple-100",
-          testimonial.category === 'general' && "bg-orange-100"
+          testimonial.category === 'career' && "bg-blue-100",
+          testimonial.category === 'relationship' && "bg-pink-100",
+          testimonial.category === 'life' && "bg-orange-100",
+          testimonial.category === 'image' && "bg-amber-100"
         )}>
           <CategoryIcon className={cn(
             "w-4 h-4",
-            testimonial.category === 'dating' && "text-pink-600",
-            testimonial.category === 'career' && "text-blue-600",
-            testimonial.category === 'style' && "text-emerald-600",
+            testimonial.category === 'finance' && "text-green-600",
             testimonial.category === 'business' && "text-purple-600",
-            testimonial.category === 'general' && "text-orange-600"
+            testimonial.category === 'career' && "text-blue-600",
+            testimonial.category === 'relationship' && "text-pink-600",
+            testimonial.category === 'life' && "text-orange-600",
+            testimonial.category === 'image' && "text-amber-600"
           )} />
         </div>
         <span className="text-sm font-medium text-gray-600">
@@ -305,19 +309,21 @@ function TestimonialCardLarge({ testimonial }: { testimonial: Testimonial }) {
         <div className="flex items-center gap-2">
           <div className={cn(
             "w-10 h-10 rounded-xl flex items-center justify-center",
-            testimonial.category === 'dating' && "bg-pink-100",
-            testimonial.category === 'career' && "bg-blue-100",
-            testimonial.category === 'style' && "bg-emerald-100",
+            testimonial.category === 'finance' && "bg-green-100",
             testimonial.category === 'business' && "bg-purple-100",
-            testimonial.category === 'general' && "bg-orange-100"
+            testimonial.category === 'career' && "bg-blue-100",
+            testimonial.category === 'relationship' && "bg-pink-100",
+            testimonial.category === 'life' && "bg-orange-100",
+            testimonial.category === 'image' && "bg-amber-100"
           )}>
             <CategoryIcon className={cn(
               "w-5 h-5",
-              testimonial.category === 'dating' && "text-pink-600",
-              testimonial.category === 'career' && "text-blue-600",
-              testimonial.category === 'style' && "text-emerald-600",
+              testimonial.category === 'finance' && "text-green-600",
               testimonial.category === 'business' && "text-purple-600",
-              testimonial.category === 'general' && "text-orange-600"
+              testimonial.category === 'career' && "text-blue-600",
+              testimonial.category === 'relationship' && "text-pink-600",
+              testimonial.category === 'life' && "text-orange-600",
+              testimonial.category === 'image' && "text-amber-600"
             )} />
           </div>
           <span className="font-medium text-gray-900">

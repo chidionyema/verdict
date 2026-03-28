@@ -94,7 +94,7 @@ export function StreamlinedLanding() {
       <StickyCTA
         ctaText="Get Expert Verdicts"
         ctaLink="/submit"
-        secondaryText="From $29"
+        secondaryText="From $39"
         showTrust={true}
         onCTAClick={() => handleCTAClick('sticky_cta')}
       />
@@ -216,7 +216,7 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
             How it works
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Submit your decision → Experts weigh in → Get consensus report
+            Describe your dilemma → Experts weigh in → Get consensus
           </p>
         </motion.div>
 

@@ -222,7 +222,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
               transition={{ duration: 0.5, delay: 0.8 }}
               className="absolute -top-4 -right-4 bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg"
             >
-              From $29
+              From $39
             </motion.div>
 
             <motion.div
