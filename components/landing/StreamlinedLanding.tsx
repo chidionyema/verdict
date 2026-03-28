@@ -92,9 +92,9 @@ export function StreamlinedLanding() {
 
       {/* Sticky CTA (mobile only) */}
       <StickyCTA
-        ctaText="Get 3 Honest Opinions"
+        ctaText="Get Expert Verdicts"
         ctaLink="/submit"
-        secondaryText="Free to start"
+        secondaryText="From $29"
         showTrust={true}
         onCTAClick={() => handleCTAClick('sticky_cta')}
       />
@@ -113,36 +113,42 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
   const steps = [
     {
       icon: Upload,
-      title: "Submit anything",
-      description: "Photo, text, decision — takes 30 seconds",
+      title: "Describe your decision",
+      description: "Career, relationship, life choice — add context",
       visual: (
         <div className="bg-gray-100 rounded-xl p-6 text-center">
           <div className="w-16 h-16 bg-indigo-100 rounded-xl mx-auto mb-4 flex items-center justify-center">
             <Upload className="h-8 w-8 text-indigo-600" />
           </div>
-          <p className="text-gray-600 text-sm">"Should I wear this to my interview?"</p>
-          <div className="mt-4 bg-gradient-to-br from-blue-100 to-indigo-100 h-32 rounded-lg" />
+          <p className="text-gray-600 text-sm">"Should I take this startup offer with 20% less salary but equity?"</p>
+          <div className="mt-4 bg-gradient-to-br from-blue-100 to-indigo-100 h-32 rounded-lg flex items-center justify-center text-gray-400 text-sm">
+            Attach documents, images, or links
+          </div>
         </div>
       ),
     },
     {
       icon: Users,
-      title: "3 strangers review",
-      description: "Verified reviewers give honest opinions",
+      title: "Experts review",
+      description: "Verified professionals with real credentials",
       visual: (
         <div className="space-y-3">
-          {[1, 2, 3].map((i) => (
+          {[
+            { role: "Career Coach", credential: "15 yrs exp" },
+            { role: "Tech Executive", credential: "Ex-Google" },
+            { role: "Startup Advisor", credential: "3 exits" },
+          ].map((expert, i) => (
             <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold ${
-                i === 1 ? 'bg-green-500' : i === 2 ? 'bg-blue-500' : 'bg-purple-500'
+                i === 0 ? 'bg-green-500' : i === 1 ? 'bg-blue-500' : 'bg-purple-500'
               }`}>
-                #{i}
+                #{i + 1}
               </div>
               <div className="flex-1">
-                <div className="h-2 bg-gray-200 rounded w-3/4 mb-2" />
-                <div className="h-2 bg-gray-200 rounded w-1/2" />
+                <div className="text-sm font-medium text-gray-900">{expert.role}</div>
+                <div className="text-xs text-gray-500">{expert.credential}</div>
               </div>
-              <CheckCircle className={`h-5 w-5 ${i <= 2 ? 'text-green-500' : 'text-gray-300'}`} />
+              <CheckCircle className={`h-5 w-5 ${i <= 1 ? 'text-green-500' : 'text-gray-300'}`} />
             </div>
           ))}
         </div>
@@ -150,30 +156,29 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
     },
     {
       icon: MessageSquare,
-      title: "Get the truth",
-      description: "Detailed feedback with ratings & advice",
+      title: "Get your verdict",
+      description: "Detailed reasoning + AI-powered consensus",
       visual: (
         <div className="space-y-3">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-2xl font-bold text-gray-900">8.7/10</span>
-            <div className="flex gap-1">
-              {[1,2,3,4,5].map((i) => (
-                <Star key={i} className={`h-5 w-5 ${i <= 4 ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}`} />
-              ))}
-            </div>
+            <span className="text-xl font-bold text-green-600">Strong Yes</span>
+            <div className="text-sm text-gray-500">3/3 agree</div>
           </div>
           {[
-            { score: 9, text: "Perfect choice! Very professional." },
-            { score: 8, text: "Great, maybe try a darker tie." },
+            { expert: "Career Coach", text: "The equity upside outweighs short-term salary cut." },
+            { expert: "Tech Exec", text: "Rare growth opportunity at your career stage." },
           ].map((r, i) => (
             <div key={i} className="bg-gray-50 rounded-lg p-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-gray-500">Reviewer {i + 1}</span>
-                <span className="text-sm font-bold text-indigo-600">{r.score}/10</span>
+                <span className="text-xs font-medium text-gray-500">{r.expert}</span>
               </div>
               <p className="text-sm text-gray-700">"{r.text}"</p>
             </div>
           ))}
+          <div className="bg-indigo-50 rounded-lg p-3 border border-indigo-200">
+            <div className="text-xs font-medium text-indigo-600 mb-1">AI Consensus Summary</div>
+            <p className="text-sm text-indigo-900">All experts recommend accepting. Key factors: equity value, learning opportunity, career trajectory.</p>
+          </div>
         </div>
       ),
     },
@@ -211,7 +216,7 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
             How it works
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Submit → Wait → Get brutally honest feedback. That's it.
+            Submit your decision → Experts weigh in → Get consensus report
           </p>
         </motion.div>
 
@@ -289,13 +294,13 @@ function DemoSection({ trackEvent }: { trackEvent: (eventName: string, propertie
         >
           <Quote className="h-8 w-8 text-indigo-200 mb-4" />
           <blockquote className="text-xl text-gray-700 mb-4">
-            "My friends said my dating photos were fine. Three strangers told me the truth — my main photo was killing my matches. Changed it, and got 10x more likes."
+            "I was torn between two job offers for weeks. Got verdicts from 3 career experts — they unanimously said take the startup. Six months later, my equity is worth more than my old salary."
           </blockquote>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500" />
             <div>
-              <div className="font-semibold text-gray-900">Verified User #1204</div>
-              <div className="text-sm text-gray-500">Dating profile feedback</div>
+              <div className="font-semibold text-gray-900">Senior Engineer</div>
+              <div className="text-sm text-gray-500">Career decision verdict</div>
             </div>
             <div className="ml-auto flex gap-1">
               {[1,2,3,4,5].map((i) => (
@@ -319,38 +324,38 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
 
   const paths = [
     {
-      id: 'free',
-      name: 'Community Path',
-      badge: 'Free',
-      price: '£0',
-      priceDetail: 'Earn credits by reviewing',
+      id: 'standard',
+      name: 'Standard',
+      badge: '3 Experts',
+      price: '$39',
+      priceDetail: 'per submission',
       icon: Users,
-      color: 'green',
+      color: 'blue',
       features: [
-        'Review 3 submissions (~15 min)',
-        'Earn 1 credit automatically',
-        'Submit your question (public)',
-        'Get 3 honest feedback reports',
+        '3 verified expert verdicts',
+        'Detailed reasoning from each expert',
+        'AI-powered consensus summary',
+        'Private by default',
       ],
-      cta: 'Start Reviewing Free',
-      action: () => router.push('/feed'),
+      cta: 'Get 3 Expert Verdicts',
+      action: () => router.push('/submit?tier=standard'),
     },
     {
-      id: 'paid',
-      name: 'Private Path',
-      badge: 'Instant',
-      price: pricing.privatePrice,
-      priceDetail: 'One-time payment',
-      icon: Lock,
+      id: 'premium',
+      name: 'Premium',
+      badge: '5 Experts + Video',
+      price: '$99',
+      priceDetail: 'per submission',
+      icon: Zap,
       color: 'purple',
       features: [
-        'No reviewing required',
-        'Submit privately (confidential)',
-        'Get 3 feedback reports in <1hr',
-        'Never appears in public feed',
+        '5 expert verdicts (text or video)',
+        'Choose your expert categories',
+        'Priority matching with top experts',
+        'Detailed consensus report',
       ],
-      cta: 'Submit Privately',
-      action: () => router.push('/submit?private=true'),
+      cta: 'Get Premium Verdicts',
+      action: () => router.push('/submit?tier=premium'),
       highlight: true,
     },
   ];
@@ -365,10 +370,10 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Two ways to get feedback
+            Choose your verdict package
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Both paths get you 3 honest feedback reports. Choose what fits your needs.
+            More experts = more perspectives. All packages include AI consensus analysis.
           </p>
         </motion.div>
 
@@ -390,22 +395,22 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
               >
                 {path.highlight && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-purple-600 text-white text-sm font-bold rounded-full">
-                    Most Popular
+                    Best Value
                   </div>
                 )}
 
                 <div className="flex items-center gap-4 mb-6">
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
-                    path.color === 'green' ? 'bg-green-100' : 'bg-purple-100'
+                    path.color === 'blue' ? 'bg-indigo-100' : 'bg-purple-100'
                   }`}>
                     <Icon className={`h-7 w-7 ${
-                      path.color === 'green' ? 'text-green-600' : 'text-purple-600'
+                      path.color === 'blue' ? 'text-indigo-600' : 'text-purple-600'
                     }`} />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">{path.name}</h3>
                     <span className={`text-sm font-medium ${
-                      path.color === 'green' ? 'text-green-600' : 'text-purple-600'
+                      path.color === 'blue' ? 'text-indigo-600' : 'text-purple-600'
                     }`}>
                       {path.badge}
                     </span>
@@ -421,7 +426,7 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
                   {path.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle className={`h-5 w-5 mt-0.5 ${
-                        path.color === 'green' ? 'text-green-500' : 'text-purple-500'
+                        path.color === 'blue' ? 'text-indigo-500' : 'text-purple-500'
                       }`} />
                       <span className="text-gray-700">{feature}</span>
                     </li>
@@ -433,7 +438,7 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
                   className={`w-full py-4 min-h-[56px] rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 active:scale-[0.98] ${
                     path.highlight
                       ? 'bg-purple-600 hover:bg-purple-700 text-white focus-visible:ring-purple-500'
-                      : 'bg-green-600 hover:bg-green-700 text-white focus-visible:ring-green-500'
+                      : 'bg-indigo-600 hover:bg-indigo-700 text-white focus-visible:ring-indigo-500'
                   }`}
                 >
                   {path.cta}
@@ -454,7 +459,7 @@ function PricingSection({ pricing, trackEvent }: { pricing: ReturnType<typeof us
           <div className="inline-flex items-center gap-3 px-6 py-3 bg-green-50 border border-green-200 rounded-full">
             <Shield className="h-5 w-5 text-green-600" />
             <span className="text-green-800 font-medium">
-              3 feedback reports guaranteed or full refund
+              Expert verdicts delivered within 24 hours or full refund
             </span>
           </div>
         </motion.div>
@@ -485,11 +490,11 @@ function FinalCTASection({ pricing, trackEvent }: { pricing: ReturnType<typeof u
           animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 20 }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Stop wondering. Start knowing.
+            Make decisions with confidence.
           </h2>
           <p className="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
-            Get the honest feedback you need to make better decisions.
-            Your friends won't tell you. Strangers will.
+            Stop second-guessing. Get expert verdicts from verified professionals
+            who've been where you are.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -497,7 +502,7 @@ function FinalCTASection({ pricing, trackEvent }: { pricing: ReturnType<typeof u
               onClick={() => router.push('/submit')}
               className="group px-8 py-5 min-h-[60px] bg-white text-indigo-600 text-lg font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-indigo-600 active:scale-[0.98]"
             >
-              Get 3 Honest Opinions
+              Get Expert Verdicts
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
@@ -505,7 +510,7 @@ function FinalCTASection({ pricing, trackEvent }: { pricing: ReturnType<typeof u
           <div className="flex flex-wrap items-center justify-center gap-6 text-indigo-100">
             <div className="flex items-center gap-2">
               <Zap className="h-5 w-5" />
-              <span>Results in &lt;2 hours</span>
+              <span>Verdicts in &lt;24 hours</span>
             </div>
             <div className="flex items-center gap-2">
               <Shield className="h-5 w-5" />
@@ -513,7 +518,7 @@ function FinalCTASection({ pricing, trackEvent }: { pricing: ReturnType<typeof u
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle className="h-5 w-5" />
-              <span>Free to start</span>
+              <span>Verified experts</span>
             </div>
           </div>
         </motion.div>

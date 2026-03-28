@@ -29,68 +29,68 @@ interface UseCase {
 
 const USE_CASES: UseCase[] = [
   {
-    id: 'dating',
-    icon: Heart,
-    emoji: '💕',
-    title: 'Dating Profile Review',
-    subtitle: 'Get more matches',
-    description: 'Find out which photos actually work and what your bio says about you',
-    examples: [
-      'Which photo should be my main?',
-      'Is my bio interesting or cringey?',
-      'Do I look approachable?'
-    ],
-    color: 'text-pink-600',
-    bgColor: 'bg-pink-50',
-    borderColor: 'border-pink-200'
-  },
-  {
     id: 'career',
     icon: Briefcase,
     emoji: '💼',
     title: 'Career Decisions',
-    subtitle: 'Make the right move',
-    description: 'Get unbiased perspectives on job offers, salary negotiations, and career pivots',
+    subtitle: 'Navigate pivotal moments',
+    description: 'Get expert perspectives on job offers, promotions, salary negotiations, and career pivots',
     examples: [
-      'Should I take this job offer?',
-      'Is my salary fair?',
-      'How do I negotiate better?'
+      'Should I take this startup offer?',
+      'Is this promotion worth the tradeoffs?',
+      'How do I negotiate equity?'
     ],
     color: 'text-blue-600',
     bgColor: 'bg-blue-50',
     borderColor: 'border-blue-200'
   },
   {
-    id: 'style',
-    icon: Shirt,
-    emoji: '👔',
-    title: 'Outfit Check',
-    subtitle: 'Look your best',
-    description: 'Get honest feedback on what you\'re wearing before that important moment',
+    id: 'relationship',
+    icon: Heart,
+    emoji: '💕',
+    title: 'Relationship Decisions',
+    subtitle: 'Clarity on what matters',
+    description: 'Expert perspective on relationship crossroads, communication challenges, and life partnerships',
     examples: [
-      'Is this interview-appropriate?',
-      'Does this outfit work for a first date?',
-      'Wedding guest - formal enough?'
+      'Should we move in together?',
+      'How do I approach this conversation?',
+      'Is this relationship worth fighting for?'
     ],
-    color: 'text-emerald-600',
-    bgColor: 'bg-emerald-50',
-    borderColor: 'border-emerald-200'
+    color: 'text-pink-600',
+    bgColor: 'bg-pink-50',
+    borderColor: 'border-pink-200'
   },
   {
     id: 'business',
     icon: Lightbulb,
     emoji: '💡',
-    title: 'Business Ideas',
-    subtitle: 'Validate before you build',
-    description: 'Test your pitch, landing page, or business idea with real people',
+    title: 'Business & Startup',
+    subtitle: 'De-risk big bets',
+    description: 'Validate ideas, evaluate partnerships, and get strategic advice from experienced founders and executives',
     examples: [
-      'Does this pitch make sense?',
-      'Would you use this product?',
-      'What\'s missing from my landing page?'
+      'Should I quit my job to start this?',
+      'Is this co-founder the right fit?',
+      'Does this pricing strategy make sense?'
     ],
     color: 'text-purple-600',
     bgColor: 'bg-purple-50',
     borderColor: 'border-purple-200'
+  },
+  {
+    id: 'life',
+    icon: Camera,
+    emoji: '🎯',
+    title: 'Life Decisions',
+    subtitle: 'Big choices, expert input',
+    description: 'Major life decisions deserve multiple expert perspectives before you commit',
+    examples: [
+      'Should I relocate for this opportunity?',
+      'Is grad school worth it at my stage?',
+      'How do I balance these priorities?'
+    ],
+    color: 'text-emerald-600',
+    bgColor: 'bg-emerald-50',
+    borderColor: 'border-emerald-200'
   }
 ];
 
@@ -138,10 +138,10 @@ export function UseCases({
       <section className={cn("py-16", className)}>
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            What can you get feedback on?
+            When the decision matters
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Anything you need honest opinions about
+            Expert verdicts for life's high-stakes moments
           </p>
         </div>
 
@@ -227,10 +227,10 @@ export function UseCases({
     <section className={cn("py-16", className)}>
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          What can you get feedback on?
+          When the decision matters
         </h2>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Anything you need honest opinions about
+          Expert verdicts for life's high-stakes moments
         </p>
       </div>
 
@@ -281,7 +281,7 @@ export function UseCases({
               useCase.color,
               "group-hover:gap-2 transition-all"
             )}>
-              Get feedback
+              Get expert verdict
               <ArrowRight className="w-4 h-4" />
             </div>
           </motion.div>

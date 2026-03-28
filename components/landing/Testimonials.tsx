@@ -19,49 +19,49 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
-    quote: "My friends said my dating photos were fine. Three strangers told me the truth - my main photo was killing my matches. Changed it, and got 10x more likes.",
-    name: "Verified User #1204",
-    role: "Marketing Professional",
-    category: 'dating',
+    quote: "I was torn between two startup offers for weeks. Got verdicts from 3 career experts — they unanimously said take the smaller company. Six months later, my equity is worth more than my old salary.",
+    name: "Senior Engineer",
+    role: "Career Decision",
+    category: 'career',
     rating: 5,
-    avatarGradient: "from-pink-400 to-rose-500",
+    avatarGradient: "from-blue-400 to-indigo-500",
     helpful: 47
   },
   {
     id: '2',
-    quote: "I was torn between two job offers. Three strangers gave me perspectives I hadn't considered - including salary negotiation tips that helped me secure 15% more.",
-    name: "Verified User #0892",
-    role: "Software Engineer",
-    category: 'career',
-    rating: 5,
-    avatarGradient: "from-blue-400 to-indigo-500",
-    helpful: 31
-  },
-  {
-    id: '3',
-    quote: "Before my big interview, I submitted my outfit. One reviewer noticed my tie was too casual for finance. That detail probably saved the interview.",
-    name: "Verified User #0567",
-    role: "Finance Analyst",
-    category: 'style',
-    rating: 5,
-    avatarGradient: "from-emerald-400 to-teal-500",
-    helpful: 23
-  },
-  {
-    id: '4',
-    quote: "Shared my startup pitch deck. One reviewer caught a major flaw in my pricing model that could have cost me thousands. Worth every penny.",
-    name: "Verified User #0341",
-    role: "Startup Founder",
+    quote: "My co-founder and I were at an impasse on our pricing model. 3 startup advisors gave us perspectives we hadn't considered. Their consensus saved us from a costly mistake.",
+    name: "Startup Founder",
+    role: "Business Strategy",
     category: 'business',
     rating: 5,
     avatarGradient: "from-purple-400 to-violet-500",
     helpful: 38
   },
   {
+    id: '3',
+    quote: "Was about to end a 5-year relationship over a recurring conflict. Got verdicts from relationship experts — they helped me see I was projecting work stress. We worked it out.",
+    name: "Product Manager",
+    role: "Relationship Decision",
+    category: 'dating',
+    rating: 5,
+    avatarGradient: "from-pink-400 to-rose-500",
+    helpful: 31
+  },
+  {
+    id: '4',
+    quote: "Debating whether to leave Big Tech for a director role at a Series B. The expert panel helped me understand the risk/reward tradeoff. Took the leap — no regrets.",
+    name: "Engineering Director",
+    role: "Career Pivot",
+    category: 'career',
+    rating: 5,
+    avatarGradient: "from-emerald-400 to-teal-500",
+    helpful: 23
+  },
+  {
     id: '5',
-    quote: "Had a delicate email to send to a difficult client. The feedback helped me strike the right tone - professional but firm. Client responded positively.",
-    name: "Verified User #0723",
-    role: "Account Manager",
+    quote: "Had to decide whether to move across the country for my partner's career opportunity. The experts helped us think through logistics I hadn't considered. Best decision we made.",
+    name: "Marketing Lead",
+    role: "Life Decision",
     category: 'general',
     rating: 5,
     avatarGradient: "from-orange-400 to-amber-500",
@@ -125,10 +125,10 @@ export function Testimonials({ variant = 'carousel', showTitle = true, className
         {showTitle && (
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Real feedback. Real results.
+              Expert verdicts. Real results.
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              See what happens when you get honest opinions from strangers
+              See how expert perspectives changed these decisions
             </p>
           </div>
         )}
@@ -148,10 +148,10 @@ export function Testimonials({ variant = 'carousel', showTitle = true, className
       {showTitle && (
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Real feedback. Real results.
+            Expert verdicts. Real results.
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            See what happens when you get honest opinions from strangers
+            See how expert perspectives changed these decisions
           </p>
         </div>
       )}

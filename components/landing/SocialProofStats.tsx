@@ -26,29 +26,29 @@ interface StatItem {
 
 const STATS: StatItem[] = [
   {
+    id: 'experts',
+    icon: Users,
+    value: 847,
+    label: 'Verified Experts',
+    description: 'Credential-checked professionals',
+    color: 'text-indigo-600',
+    bgColor: 'bg-indigo-50'
+  },
+  {
     id: 'verdicts',
     icon: MessageSquare,
-    value: 24847,
+    value: 12847,
     label: 'Verdicts Delivered',
-    description: 'Honest feedback given',
+    description: 'Expert opinions given',
     color: 'text-blue-600',
     bgColor: 'bg-blue-50'
   },
   {
-    id: 'users',
-    icon: Users,
-    value: 8291,
-    label: 'Users Helped',
-    description: 'Making better decisions',
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-50'
-  },
-  {
     id: 'rating',
     icon: Star,
-    value: 4.8,
+    value: 4.9,
     suffix: '/5',
-    label: 'Average Rating',
+    label: 'Verdict Quality',
     description: 'User satisfaction',
     color: 'text-yellow-600',
     bgColor: 'bg-yellow-50'
@@ -56,10 +56,10 @@ const STATS: StatItem[] = [
   {
     id: 'time',
     icon: Clock,
-    value: 47,
-    suffix: ' min',
-    label: 'Avg Response Time',
-    description: 'For all 3 verdicts',
+    value: 4,
+    suffix: ' hrs',
+    label: 'Avg Delivery',
+    description: 'For expert verdicts',
     color: 'text-green-600',
     bgColor: 'bg-green-50'
   }
@@ -67,10 +67,10 @@ const STATS: StatItem[] = [
 
 // Category-specific stats
 const CATEGORY_STATS = [
-  { category: 'Dating profiles optimized', count: '3,400+', icon: '💕' },
-  { category: 'Career decisions helped', count: '2,100+', icon: '💼' },
-  { category: 'Style checks completed', count: '1,800+', icon: '👔' },
-  { category: 'Business ideas reviewed', count: '950+', icon: '💡' }
+  { category: 'Career decisions guided', count: '4,200+', icon: '💼' },
+  { category: 'Relationship insights', count: '2,800+', icon: '💕' },
+  { category: 'Business strategies reviewed', count: '1,950+', icon: '💡' },
+  { category: 'Life decisions clarified', count: '3,100+', icon: '🎯' }
 ];
 
 interface SocialProofStatsProps {
@@ -91,16 +91,16 @@ export function SocialProofStats({
     return (
       <div className={cn("flex flex-wrap items-center justify-center gap-6 text-sm", className)}>
         <div className="flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-green-500" />
-          <span className="text-gray-600">24,000+ verdicts delivered</span>
+          <Users className="w-4 h-4 text-indigo-500" />
+          <span className="text-gray-600">800+ verified experts</span>
         </div>
         <div className="flex items-center gap-2">
           <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-          <span className="text-gray-600">4.8/5 user rating</span>
+          <span className="text-gray-600">4.9/5 verdict quality</span>
         </div>
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4 text-blue-500" />
-          <span className="text-gray-600">~47 min response time</span>
+          <span className="text-gray-600">&lt;24hr delivery</span>
         </div>
       </div>
     );
@@ -146,10 +146,10 @@ export function SocialProofStats({
             <span className="text-sm font-medium text-green-700">Live platform stats</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Trusted by thousands
+            Powered by verified experts
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Real numbers from real feedback
+            Real credentials, real expertise, real results
           </p>
         </motion.div>
       </div>
@@ -193,7 +193,7 @@ export function SocialProofStats({
           className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 border border-indigo-100"
         >
           <h3 className="text-xl font-semibold text-gray-900 mb-6 text-center">
-            Helping people across every decision
+            Expert verdicts across high-stakes domains
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {CATEGORY_STATS.map((item, index) => (

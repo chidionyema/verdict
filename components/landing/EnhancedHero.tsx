@@ -40,24 +40,24 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
     document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Variant A: Emotional hook (problem-focused)
-  // Variant B: Benefit-focused (solution-focused)
+  // Variant A: Expert authority (credentials-focused)
+  // Variant B: Decision confidence (outcome-focused)
   const copy = {
     A: {
-      badge: "Your friends are too nice",
-      headline: "Get the truth.",
-      subheadline: "Not the polite version.",
-      description: "Submit anything. 3 strangers tell you what they really think. Anonymous. Fast. Unfiltered.",
-      cta: "Get 3 Honest Opinions",
-      secondaryCta: "See Sample Feedback",
+      badge: "Verified Expert Panel",
+      headline: "Expert verdicts.",
+      subheadline: "For decisions that matter.",
+      description: "Get diverse perspectives from verified professionals. Multiple experts, AI-powered consensus, video or text verdicts.",
+      cta: "Get Expert Verdicts",
+      secondaryCta: "See How It Works",
     },
     B: {
-      badge: "Trusted by 8,000+ users",
-      headline: "Honest feedback",
-      subheadline: "in under 2 hours.",
-      description: "Photo, text, or decision - get 3 detailed reviews from verified strangers. No sugarcoating.",
-      cta: "Get Feedback Now",
-      secondaryCta: "How It Works",
+      badge: "High-Stakes Decision Platform",
+      headline: "Decide with confidence.",
+      subheadline: "Backed by experts.",
+      description: "Career moves. Relationship decisions. Life choices. Get 3-5 expert verdicts with detailed reasoning and consensus analysis.",
+      cta: "Submit Your Decision",
+      secondaryCta: "View Expert Panel",
     }
   };
 
@@ -106,8 +106,8 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
 
             {/* Value props row */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8">
-              <ValueProp icon={MessageSquare} text="3 detailed reviews" />
-              <ValueProp icon={Clock} text="Under 2 hours" />
+              <ValueProp icon={Users} text="Verified experts" />
+              <ValueProp icon={MessageSquare} text="3-5 verdicts" />
               <ValueProp icon={Shield} text="100% anonymous" />
             </div>
 
@@ -145,28 +145,27 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            {/* Feedback Preview Card */}
+            {/* Expert Verdict Preview Card */}
             <div className="relative bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden">
               {/* Header */}
               <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4">
                 <div className="flex items-center justify-between text-white">
-                  <span className="font-semibold">Your Feedback Results</span>
+                  <span className="font-semibold">Expert Verdict Report</span>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                    <span className="text-sm opacity-90">3 of 3 received</span>
+                    <span className="text-sm opacity-90">3 experts responded</span>
                   </div>
                 </div>
               </div>
 
               {/* Content */}
               <div className="p-6 space-y-4">
-                {/* Overall Score */}
+                {/* Consensus Summary */}
                 <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Average Rating</div>
+                    <div className="text-sm text-gray-500 mb-1">Expert Consensus</div>
                     <div className="flex items-center gap-2">
-                      <span className="text-4xl font-bold text-gray-900">8.7</span>
-                      <span className="text-gray-400">/10</span>
+                      <span className="text-2xl font-bold text-green-600">Strong Yes</span>
                     </div>
                   </div>
                   <div className="text-right">
@@ -175,16 +174,16 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
                         <Star key={i} className={`h-5 w-5 ${i <= 4 ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}`} />
                       ))}
                     </div>
-                    <span className="text-xs text-gray-500">Based on 3 reviews</span>
+                    <span className="text-xs text-gray-500">3/3 experts agree</span>
                   </div>
                 </div>
 
-                {/* Sample Responses */}
+                {/* Expert Verdicts */}
                 <div className="space-y-3">
                   {[
-                    { score: 9, text: "Great choice! The color really suits you.", time: "12 min ago" },
-                    { score: 8, text: "Solid, but maybe try a different angle.", time: "28 min ago" },
-                    { score: 9, text: "This will definitely make a good impression.", time: "47 min ago" },
+                    { title: "Career Coach", credential: "15 yrs experience", text: "Take the offer. The equity upside outweighs the salary cut.", time: "2 hrs ago" },
+                    { title: "Former Tech Exec", credential: "Ex-Google", text: "Strong yes. This is a rare growth opportunity at your stage.", time: "3 hrs ago" },
+                    { title: "Startup Advisor", credential: "3 exits", text: "Go for it. The learning curve alone is worth 2 years elsewhere.", time: "4 hrs ago" },
                   ].map((response, i) => (
                     <motion.div
                       key={i}
@@ -198,9 +197,11 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
                           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-xs font-bold">
                             #{i + 1}
                           </div>
-                          <span className="text-sm font-medium text-gray-700">Anonymous Reviewer</span>
+                          <div>
+                            <span className="text-sm font-medium text-gray-700">{response.title}</span>
+                            <span className="text-xs text-gray-400 ml-2">{response.credential}</span>
+                          </div>
                         </div>
-                        <span className="text-sm font-bold text-indigo-600">{response.score}/10</span>
                       </div>
                       <p className="text-gray-600 text-sm">"{response.text}"</p>
                       <p className="text-xs text-gray-400 mt-2">{response.time}</p>
@@ -211,9 +212,9 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
                 {/* Bottom CTA */}
                 <div className="pt-4 text-center">
                   <p className="text-sm text-gray-500">
-                    This is what your feedback looks like.{' '}
+                    Real expert verdicts, real credentials.{' '}
                     <button onClick={handlePrimaryCTA} className="text-indigo-600 font-semibold hover:underline">
-                      Get yours now
+                      Get your verdict
                     </button>
                   </p>
                 </div>
@@ -227,7 +228,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
               transition={{ duration: 0.5, delay: 0.8 }}
               className="absolute -top-4 -right-4 bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg"
             >
-              Free to start
+              From $29
             </motion.div>
 
             <motion.div
@@ -237,7 +238,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
               className="absolute -bottom-4 -left-4 bg-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg border border-gray-200 flex items-center gap-2"
             >
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              47 people reviewing now
+              127 verified experts online
             </motion.div>
           </motion.div>
         </div>

@@ -15,14 +15,14 @@ interface ActivityItem {
 
 // Anonymized activity examples (not real-time data)
 const ACTIVITY_TEMPLATES = [
-  { type: 'verdict', category: 'dating profile', icon: '💕', message: 'Someone just got 3 verdicts on their dating photo' },
-  { type: 'submit', category: 'career decision', icon: '💼', message: 'New career advice request submitted' },
-  { type: 'result', category: 'style check', icon: '👔', message: 'Interview outfit rated 9.2/10' },
-  { type: 'verdict', category: 'pitch deck', icon: '💡', message: 'Startup pitch received detailed feedback' },
-  { type: 'submit', category: 'email review', icon: '✉️', message: 'Professional email submitted for review' },
-  { type: 'result', category: 'dating profile', icon: '💕', message: 'Profile photo improved based on feedback' },
-  { type: 'verdict', category: 'resume', icon: '📄', message: '3 experts reviewed a resume' },
-  { type: 'submit', category: 'outfit check', icon: '👗', message: 'Date night outfit submitted' }
+  { type: 'verdict', category: 'career decision', icon: '💼', message: 'Career coach delivered job offer verdict' },
+  { type: 'submit', category: 'startup decision', icon: '💡', message: 'Founder submitted co-founder decision' },
+  { type: 'result', category: 'career pivot', icon: '🎯', message: 'Strong consensus: accept the offer' },
+  { type: 'verdict', category: 'relationship', icon: '💕', message: 'Relationship expert verdict delivered' },
+  { type: 'submit', category: 'negotiation', icon: '💰', message: 'Salary negotiation strategy submitted' },
+  { type: 'result', category: 'business', icon: '📊', message: '5 experts agree: pivot the business model' },
+  { type: 'verdict', category: 'life decision', icon: '🏠', message: 'Relocation decision reviewed by 3 experts' },
+  { type: 'submit', category: 'grad school', icon: '🎓', message: 'MBA vs startup decision submitted' }
 ];
 
 interface LiveActivityFeedProps {

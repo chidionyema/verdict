@@ -36,13 +36,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
   title: {
-    default: "AskVerdict - Fast, anonymous second opinions from real people",
-    template: "%s | AskVerdict",
+    default: "Verdict - Expert Verdicts for High-Stakes Decisions",
+    template: "%s | Verdict",
   },
   description: NORTH_STAR_TAGLINE,
-  keywords: ["decision help", "life advice", "honest feedback", "crowd wisdom", "career advice", "relationship advice", "life decisions", "anonymous feedback"],
-  authors: [{ name: "AskVerdict" }],
-  creator: "AskVerdict",
+  keywords: ["expert advice", "professional opinions", "high-stakes decisions", "career decisions", "relationship advice", "expert verdicts", "verified experts", "decision making", "professional feedback"],
+  authors: [{ name: "Verdict" }],
+  creator: "Verdict",
   alternates: {
     languages: generateAlternateLinks('/'),
   },
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "AskVerdict - Fast, anonymous second opinions from real people",
+    title: "Verdict - Expert Verdicts for High-Stakes Decisions",
     description: NORTH_STAR_TAGLINE,
-    siteName: "AskVerdict",
+    siteName: "Verdict",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AskVerdict - Fast, anonymous second opinions from real people",
+    title: "Verdict - Expert Verdicts for High-Stakes Decisions",
     description: NORTH_STAR_TAGLINE,
     creator: "@verdict",
   },
@@ -85,7 +85,7 @@ export default async function RootLayout({
   // Get footer translations with type safety
   const legalMessages = (messages as Record<string, unknown>).Legal as Record<string, unknown> | undefined;
   const footerMessages = {
-    copyright: (legalMessages?.footer as Record<string, string>)?.copyright || `© {year} AskVerdict. All rights reserved.`,
+    copyright: (legalMessages?.footer as Record<string, string>)?.copyright || `© {year} Verdict. All rights reserved.`,
     terms: (legalMessages?.footer as Record<string, string>)?.terms || 'Terms of Service',
     privacy: (legalMessages?.footer as Record<string, string>)?.privacy || 'Privacy Policy',
     cookies: (legalMessages?.footer as Record<string, string>)?.cookies || 'Cookie Policy',

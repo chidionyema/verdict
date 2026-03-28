@@ -58,43 +58,43 @@ function SignupContent() {
   // Intent-specific content
   const intentContent = {
     judge: {
-      title: 'Join as a Judge',
-      subtitle: 'Start earning by sharing your honest opinions',
+      title: 'Apply as an Expert',
+      subtitle: 'Join our network of verified professionals and earn by sharing your expertise',
       benefits: [
-        { icon: DollarSign, text: 'Earn $0.60-$2.00 per verdict' },
+        { icon: DollarSign, text: 'Earn $5-$25 per verdict' },
         { icon: Clock, text: '100% flexible schedule' },
-        { icon: Star, text: 'Build your reputation' },
+        { icon: Star, text: 'Build your professional brand' },
       ],
-      successTitle: 'Welcome, Judge!',
-      successSubtitle: 'Complete your 5-minute qualification to start earning',
-      successCta: 'Start Qualification',
+      successTitle: 'Welcome, Expert!',
+      successSubtitle: 'Complete your verification to start earning',
+      successCta: 'Verify Your Credentials',
       successCtaHref: '/judge/qualify',
       gradient: 'from-purple-600 to-indigo-600',
       bgGradient: 'from-purple-50 via-white to-indigo-50',
     },
     seeker: {
-      title: 'Get Real Feedback',
-      subtitle: 'Get 3 free submissions. Each gets honest feedback from 3 real people.',
+      title: 'Get Expert Verdicts',
+      subtitle: 'Submit your high-stakes decision and get verdicts from verified professionals.',
       benefits: [
-        { icon: Users, text: '3 free submissions included' },
-        { icon: MessageSquare, text: '3 detailed feedback reports per submission' },
-        { icon: Clock, text: 'Results within 2-4 hours' },
-        { icon: Shield, text: '100% satisfaction guarantee' },
+        { icon: Users, text: 'Verified expert panel' },
+        { icon: MessageSquare, text: 'Detailed reasoning from each expert' },
+        { icon: Clock, text: 'Verdicts within 24 hours' },
+        { icon: Shield, text: 'AI-powered consensus analysis' },
       ],
-      successTitle: 'Welcome! You Have 3 Free Submissions',
-      successSubtitle: 'Each submission gets you honest feedback from 3 real people. After your free submissions, earn more by helping others or purchase credits.',
-      successCta: 'Create Your First Submission',
+      successTitle: 'Welcome to Verdict!',
+      successSubtitle: 'You\'re ready to submit your first decision for expert review.',
+      successCta: 'Submit Your First Decision',
       successCtaHref: redirect === '/' ? '/submit' : redirect,
       gradient: 'from-indigo-600 to-purple-600',
       bgGradient: 'from-indigo-50 via-white to-purple-50',
     },
     general: {
       title: 'Create your account',
-      subtitle: 'Get 3 free submissions instantly. Each submission gets honest feedback from 3 real people within 2-4 hours.',
+      subtitle: 'Get expert verdicts on your high-stakes decisions from verified professionals.',
       benefits: [],
-      successTitle: 'Welcome! You Have 3 Free Submissions',
-      successSubtitle: 'You have 3 credits. Each credit = 1 submission with 3 feedback reports from real people.',
-      successCta: 'Create Your First Submission',
+      successTitle: 'Welcome to Verdict!',
+      successSubtitle: 'You\'re ready to submit your first decision for expert review.',
+      successCta: 'Submit Your First Decision',
       successCtaHref: redirect === '/' ? '/submit' : redirect,
       gradient: 'from-indigo-600 to-purple-600',
       bgGradient: 'from-indigo-50 via-white to-purple-50',
@@ -178,17 +178,16 @@ function SignupContent() {
             {intent === 'judge' ? (
               <div className="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-xl p-4 mb-6 text-center">
                 <p className="text-lg font-bold text-purple-900 mb-1">Ready to Earn</p>
-                <p className="text-sm text-purple-700 mb-2">Complete a quick qualification to start judging</p>
+                <p className="text-sm text-purple-700 mb-2">Verify your credentials to start providing expert verdicts</p>
                 <div className="flex items-center justify-center gap-4 text-xs text-purple-600">
-                  <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> 5 min</span>
-                  <span className="flex items-center gap-1"><DollarSign className="h-3 w-3" /> $50-400/week</span>
+                  <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> 10 min setup</span>
+                  <span className="flex items-center gap-1"><DollarSign className="h-3 w-3" /> $200-800/week</span>
                 </div>
               </div>
             ) : (
-              <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4 mb-6 text-center">
-                <p className="text-lg font-bold text-green-900 mb-1">Welcome Bonus</p>
-                <p className="text-2xl font-bold text-green-800 mb-1">3 FREE Credits</p>
-                <p className="text-sm text-green-700">Each credit gets you 3 feedback reports from real people</p>
+              <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-4 mb-6 text-center">
+                <p className="text-lg font-bold text-indigo-900 mb-1">Expert-Backed Verdicts</p>
+                <p className="text-sm text-indigo-700">Get 3-5 expert perspectives on your decision</p>
               </div>
             )}
 
@@ -260,7 +259,7 @@ function SignupContent() {
           {intent === 'judge' && (
             <div className="flex items-center gap-2 bg-purple-100 text-purple-700 rounded-full px-3 py-1.5 text-sm font-medium w-fit mb-4">
               <DollarSign className="h-4 w-4" />
-              <span>Judge Application</span>
+              <span>Expert Application</span>
             </div>
           )}
 
@@ -330,7 +329,7 @@ function SignupContent() {
                 disabled={loading}
                 className={`w-full py-3 bg-gradient-to-r ${content.gradient} text-white rounded-lg font-semibold hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer min-h-[48px]`}
               >
-                {loading ? 'Creating account...' : intent === 'judge' ? 'Create Judge Account' : 'Create Account'}
+                {loading ? 'Creating account...' : intent === 'judge' ? 'Apply as Expert' : 'Create Account'}
               </button>
             </form>
           </div>
@@ -357,12 +356,12 @@ function SignupContent() {
                 </>
               ) : (
                 <>
-                  Want to earn money as a judge?{' '}
+                  Are you an expert? Earn by sharing your expertise.{' '}
                   <button
                     onClick={() => setIntent('judge')}
                     className="text-purple-600 hover:underline font-medium"
                   >
-                    Apply as a judge
+                    Apply as an expert
                   </button>
                 </>
               )}

@@ -25,32 +25,32 @@ interface TrustItem {
 
 const TRUST_ITEMS: TrustItem[] = [
   {
-    icon: Shield,
-    title: '100% Anonymous',
-    description: 'Neither side sees any personal information',
-    color: 'text-green-600',
-    bgColor: 'bg-green-50'
+    icon: Award,
+    title: 'Verified Experts',
+    description: 'Credentials checked, experience validated',
+    color: 'text-indigo-600',
+    bgColor: 'bg-indigo-50'
   },
   {
     icon: Users,
-    title: 'Real Humans',
-    description: 'Every verdict comes from a verified person, not AI',
+    title: 'Diverse Perspectives',
+    description: '3-5 experts with different viewpoints',
     color: 'text-blue-600',
     bgColor: 'bg-blue-50'
   },
   {
-    icon: RefreshCw,
-    title: 'Quality Guaranteed',
-    description: '3 feedback reports or your money back',
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-50'
+    icon: Shield,
+    title: '100% Anonymous',
+    description: 'Your identity is never revealed',
+    color: 'text-green-600',
+    bgColor: 'bg-green-50'
   },
   {
-    icon: Clock,
-    title: 'Fast Delivery',
-    description: 'Average response time under 2 hours',
-    color: 'text-orange-600',
-    bgColor: 'bg-orange-50'
+    icon: RefreshCw,
+    title: 'Satisfaction Guaranteed',
+    description: 'Full refund if verdicts not delivered',
+    color: 'text-purple-600',
+    bgColor: 'bg-purple-50'
   }
 ];
 
@@ -94,7 +94,7 @@ export function TrustIndicators({ variant = 'full', className }: TrustIndicators
         </div>
         <div className="flex items-center gap-2 text-gray-600">
           <Users className="w-4 h-4 text-blue-500" />
-          <span>Real Humans, Not AI</span>
+          <span>Verified Experts</span>
         </div>
         <div className="flex items-center gap-2 text-gray-600">
           <RefreshCw className="w-4 h-4 text-purple-500" />
@@ -176,21 +176,21 @@ export function TrustIndicators({ variant = 'full', className }: TrustIndicators
               Satisfaction Guaranteed
             </h3>
             <p className="text-gray-600 mb-4">
-              If you don't receive 3 quality feedback reports, we'll refund your purchase in full.
-              No questions asked. We're that confident in our community of reviewers.
+              If you don't receive your expert verdicts within 24 hours, we'll refund your purchase in full.
+              No questions asked. We're that confident in our network of verified experts.
             </p>
             <div className="flex flex-wrap gap-4 justify-center md:justify-start text-sm">
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-600" />
-                <span className="text-gray-700">3 reports guaranteed</span>
+                <span className="text-gray-700">Expert verdicts guaranteed</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-600" />
-                <span className="text-gray-700">Full refund if unsatisfied</span>
+                <span className="text-gray-700">Full refund if not delivered</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-600" />
-                <span className="text-gray-700">Quality-verified reviewers</span>
+                <span className="text-gray-700">Credential-verified experts</span>
               </div>
             </div>
           </div>
@@ -223,7 +223,7 @@ export function TrustBadgesNearCTA({ className }: { className?: string }) {
       </div>
       <div className="flex items-center gap-1.5">
         <Users className="w-4 h-4 text-blue-500" />
-        <span>Real humans</span>
+        <span>Verified experts</span>
       </div>
       <div className="flex items-center gap-1.5">
         <RefreshCw className="w-4 h-4 text-purple-500" />
