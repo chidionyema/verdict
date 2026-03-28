@@ -56,12 +56,12 @@ const TRUST_SIGNALS: TrustItem[] = [
   }
 ];
 
-// Expert domains (no fake counts)
+// Expert domains (ordered by stakes)
 const EXPERT_DOMAINS = [
+  { domain: 'Finance & Money', icon: '💰' },
+  { domain: 'Business & Strategy', icon: '💡' },
   { domain: 'Career & Leadership', icon: '💼' },
   { domain: 'Relationships & Life', icon: '💕' },
-  { domain: 'Business & Strategy', icon: '💡' },
-  { domain: 'Finance & Money', icon: '💰' },
   { domain: 'Image & Presence', icon: '📸' }
 ];
 

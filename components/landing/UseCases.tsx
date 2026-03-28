@@ -29,6 +29,39 @@ interface UseCase {
 }
 
 const USE_CASES: UseCase[] = [
+  // Ordered by stakes: highest first
+  {
+    id: 'finance',
+    icon: DollarSign,
+    emoji: '💰',
+    title: 'Finance & Money',
+    subtitle: 'Protect your wealth',
+    description: 'Expert perspectives on major financial decisions before you commit',
+    examples: [
+      'Should I buy or rent this home?',
+      'Is this investment worth the risk?',
+      'How do I negotiate this deal?'
+    ],
+    color: 'text-green-600',
+    bgColor: 'bg-green-50',
+    borderColor: 'border-green-200'
+  },
+  {
+    id: 'business',
+    icon: Lightbulb,
+    emoji: '💡',
+    title: 'Business & Startup',
+    subtitle: 'De-risk big bets',
+    description: 'Validate ideas, evaluate partnerships, and get strategic advice from experienced founders and executives',
+    examples: [
+      'Should I quit my job to start this?',
+      'Is this co-founder the right fit?',
+      'Does this pricing strategy make sense?'
+    ],
+    color: 'text-purple-600',
+    bgColor: 'bg-purple-50',
+    borderColor: 'border-purple-200'
+  },
   {
     id: 'career',
     icon: Briefcase,
@@ -62,22 +95,6 @@ const USE_CASES: UseCase[] = [
     borderColor: 'border-pink-200'
   },
   {
-    id: 'business',
-    icon: Lightbulb,
-    emoji: '💡',
-    title: 'Business & Startup',
-    subtitle: 'De-risk big bets',
-    description: 'Validate ideas, evaluate partnerships, and get strategic advice from experienced founders and executives',
-    examples: [
-      'Should I quit my job to start this?',
-      'Is this co-founder the right fit?',
-      'Does this pricing strategy make sense?'
-    ],
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-50',
-    borderColor: 'border-purple-200'
-  },
-  {
     id: 'life',
     icon: Camera,
     emoji: '🎯',
@@ -109,22 +126,6 @@ const USE_CASES: UseCase[] = [
     bgColor: 'bg-amber-50',
     borderColor: 'border-amber-200'
   },
-  {
-    id: 'finance',
-    icon: DollarSign,
-    emoji: '💰',
-    title: 'Finance & Money',
-    subtitle: 'Protect your wealth',
-    description: 'Expert perspectives on major financial decisions before you commit',
-    examples: [
-      'Should I buy or rent this home?',
-      'Is this investment worth the risk?',
-      'How do I negotiate this deal?'
-    ],
-    color: 'text-green-600',
-    bgColor: 'bg-green-50',
-    borderColor: 'border-green-200'
-  }
 ];
 
 interface UseCasesProps {
