@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 
 interface TrustItem {
   id: string;
-  icon: typeof MessageSquare;
+  icon: typeof CheckCircle;
   title: string;
   description: string;
   color: string;

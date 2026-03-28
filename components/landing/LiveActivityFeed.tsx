@@ -92,7 +92,7 @@ export function LiveActivityFeed({ variant = 'inline', className }: LiveActivity
     return (
       <div className={cn(
         "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600",
-        "text-white py-2 px-4 overflow-hidden",
+        "text-white py-2 px-4 overflow-hidden h-10", // Fixed height to prevent layout shift
         className
       )}>
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">

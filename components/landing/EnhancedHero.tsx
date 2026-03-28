@@ -1,6 +1,5 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
@@ -24,11 +23,6 @@ interface EnhancedHeroProps {
 
 export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
   const router = useRouter();
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
 
   const handlePrimaryCTA = () => {
     onCTAClick?.('primary');
@@ -75,9 +69,9 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left: Copy */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 20 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
             className="text-center lg:text-left"
           >
             {/* Badge */}
@@ -140,9 +134,9 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
 
           {/* Right: Product Visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.95 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="relative"
           >
             {/* Expert Verdict Preview Card */}
@@ -188,7 +182,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
                     <motion.div
                       key={i}
                       initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: isVisible ? 1 : 0, x: isVisible ? 0 : 20 }}
+                      animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.4, delay: 0.4 + i * 0.15 }}
                       className="bg-gray-50 rounded-xl p-4"
                     >
@@ -224,7 +218,7 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
             {/* Floating elements */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
               className="absolute -top-4 -right-4 bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg"
             >
@@ -233,12 +227,12 @@ export function EnhancedHero({ variant = 'A', onCTAClick }: EnhancedHeroProps) {
 
             <motion.div
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 1 }}
               className="absolute -bottom-4 -left-4 bg-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg border border-gray-200 flex items-center gap-2"
             >
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              127 verified experts online
+              <CheckCircle className="w-4 h-4 text-green-500" />
+              Verified expert network
             </motion.div>
           </motion.div>
         </div>
