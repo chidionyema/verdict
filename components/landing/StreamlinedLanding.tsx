@@ -22,6 +22,7 @@ import { SocialProofStats } from './SocialProofStats';
 import { Testimonials } from './Testimonials';
 import { UseCases } from './UseCases';
 import { TrustIndicators } from './TrustIndicators';
+import { ExpertNetwork } from './ExpertNetwork';
 import { LiveActivityFeed } from './LiveActivityFeed';
 import { StickyCTA } from './StickyCTA';
 import { useLocalizedPricing } from '@/hooks/use-pricing';
@@ -67,24 +68,31 @@ export function StreamlinedLanding() {
         </div>
       </div>
 
-      {/* SECTION 5: Testimonials */}
+      {/* SECTION 5: Expert Network */}
       <div className="bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ExpertNetwork />
+        </div>
+      </div>
+
+      {/* SECTION 6: Testimonials */}
+      <div className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Testimonials variant="carousel" />
         </div>
       </div>
 
-      {/* SECTION 6: Trust Indicators */}
-      <div className="bg-white">
+      {/* SECTION 7: Trust Indicators */}
+      <div className="bg-gray-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <TrustIndicators variant="full" />
         </div>
       </div>
 
-      {/* SECTION 7: Pricing (Two Paths) */}
+      {/* SECTION 8: Pricing */}
       <PricingSection pricing={pricing} trackEvent={trackEvent} />
 
-      {/* SECTION 8: Final CTA */}
+      {/* SECTION 9: Final CTA */}
       <FinalCTASection pricing={pricing} trackEvent={trackEvent} />
 
       {/* Floating Activity Feed (desktop only) */}
